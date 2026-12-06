@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06T19:36:31.210Z",
+  "registeredAccounts": 10000,
+  "peakVirtualUsers": 1000,
+  "authenticatedSessionsSeeded": 1000,
+  "instances": 2,
+  "database": "PostgreSQL 17.12",
+  "transport": "HTTP loopback de ensayo, perfil prod en Java",
+  "thresholdsPassed": true,
+  "requests": {
+    "rate": 592.1585578554113,
+    "count": 69198
+  },
+  "latencyMs": {
+    "avg": 76.89836355638927,
+    "min": 0.363765,
+    "med": 24.022441,
+    "max": 3903.828067,
+    "p(90)": 144.28406650000002,
+    "p(95)": 246.4462914999988,
+    "thresholds": {
+      "p(95)<1000": false
+    }
+  },
+  "failures": {
+    "passes": 329,
+    "fails": 68869,
+    "thresholds": {
+      "rate<0.01": false
+    },
+    "value": 0.0047544726726205955
+  },
+  "checks": {
+    "passes": 67869,
+    "fails": 329,
+    "thresholds": {
+      "rate>0.99": false
+    },
+    "value": 0.9951758116073786
+  },
+  "verified": [
+    "sesión y CSRF entre dos instancias",
+    "sin duplicar acciones entre instancias",
+    "búsqueda y permisos con 10000 cuentas",
+    "límites Redis compartidos",
+    "continuidad al detener una instancia",
+    "503 sin omitir límites al detener Redis y recuperación posterior"
+  ],
+  "excluded": [
+    "inicio de sesión masivo y hashes de contraseña",
+    "pagos, correo y OpenAI reales",
+    "TLS público y redes de usuarios reales",
+    "10000 usuarios simultáneos",
+    "alta disponibilidad de base, Redis y servidor físico"
+  ]
+}

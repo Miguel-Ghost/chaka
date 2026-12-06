@@ -1,0 +1,256 @@
+{
+  "courses": [
+    {
+      "id": "marca",
+      "title": "Una marca con propósito",
+      "description": "Profundiza en el problema de un negocio y reúne un sistema visual coherente.",
+      "days": [
+        {
+          "day": 1,
+          "title": "Escucha antes de diseñar",
+          "goal": "Define una necesidad concreta del negocio.",
+          "steps": [
+            "Elige un negocio cercano o uno ficticio que conozcas.",
+            "Escribe tres preguntas sobre a quién atiende y qué lo diferencia.",
+            "Resume una necesidad que el diseño pueda comunicar."
+          ],
+          "reflection": "¿Qué parte de la necesidad es una suposición tuya?"
+        },
+        {
+          "day": 2,
+          "title": "Mira otras soluciones",
+          "goal": "Observa alternativas sin copiar una marca.",
+          "steps": [
+            "Reúne tres referencias que resuelvan problemas parecidos.",
+            "Describe qué hacen bien en forma, color y palabras.",
+            "Anota una idea que adaptarías y una que evitarías."
+          ],
+          "reflection": "¿Tu propuesta tendría una razón propia para existir?"
+        },
+        {
+          "day": 3,
+          "title": "Elige una dirección",
+          "goal": "Convierte la necesidad en una idea visual.",
+          "steps": [
+            "Escribe tres adjetivos que debería transmitir la marca.",
+            "Boceta dos símbolos usando formas sencillas.",
+            "Elige uno y explica cómo se relaciona con esos adjetivos."
+          ],
+          "reflection": "¿La explicación depende del símbolo o de un discurso largo?"
+        },
+        {
+          "day": 4,
+          "title": "Prueba en tamaño pequeño",
+          "goal": "Comprueba la legibilidad de tu propuesta.",
+          "steps": [
+            "Reduce tu símbolo hasta el tamaño de una foto de perfil.",
+            "Míralo a distancia o en una pantalla con brillo bajo.",
+            "Elimina un detalle que se pierda o genere confusión."
+          ],
+          "reflection": "¿Qué se reconoce primero al ver la marca?"
+        },
+        {
+          "day": 5,
+          "title": "Haz una versión de un color",
+          "goal": "Aprende a separar identidad y decoración.",
+          "steps": [
+            "Prueba el símbolo y el nombre en negro sobre blanco.",
+            "Invierte la combinación: blanco sobre un fondo oscuro.",
+            "Revisa que ambas versiones se entiendan sin efectos."
+          ],
+          "reflection": "¿La marca funciona aunque quites el color?"
+        },
+        {
+          "day": 6,
+          "title": "Arma una guía breve",
+          "goal": "Documenta decisiones para usarlas con consistencia.",
+          "steps": [
+            "Reúne el símbolo, dos colores y una tipografía legible.",
+            "Escribe un ejemplo de uso correcto y uno que evitarías.",
+            "Prepara una página que explique la intención de la marca."
+          ],
+          "reflection": "¿Otra persona podría aplicar la marca con esa página?"
+        },
+        {
+          "day": 7,
+          "title": "Presenta y compara",
+          "goal": "Aprende de una devolución concreta.",
+          "steps": [
+            "Muestra la propuesta y explica la necesidad inicial.",
+            "Pide una opinión sobre claridad y relación con el negocio.",
+            "Envía una versión con una mejora e identifica lo que cambió."
+          ],
+          "reflection": "¿Qué aprendiste haciendo la revisión?"
+        }
+      ]
+    },
+    {
+      "id": "publicacion",
+      "title": "Una publicación que se entiende",
+      "description": "Crea una pieza de comunicación con una idea principal y un siguiente paso claro.",
+      "days": [
+        {
+          "day": 1,
+          "title": "Define un mensaje",
+          "goal": "Decide qué necesita comprender el lector.",
+          "steps": [
+            "Elige un anuncio real o ficticio para un negocio.",
+            "Escribe el mensaje en una sola frase.",
+            "Define qué debería hacer quien lo vea."
+          ],
+          "reflection": "¿El lector necesita toda la información que pensabas añadir?"
+        },
+        {
+          "day": 2,
+          "title": "Ordena el contenido",
+          "goal": "Da prioridad a lo que realmente importa.",
+          "steps": [
+            "Separa el contenido en título, información y llamada a la acción.",
+            "Reduce el título hasta que se pueda leer de un vistazo.",
+            "Descarta una frase que repita otra información."
+          ],
+          "reflection": "¿Qué dato no puede faltar para actuar?"
+        },
+        {
+          "day": 3,
+          "title": "Traza una estructura",
+          "goal": "Usa una cuadrícula para organizar la pieza.",
+          "steps": [
+            "Dibuja un cuadrado y divide el espacio en tres zonas.",
+            "Boceta dos distribuciones del mismo contenido.",
+            "Elige la que permita ver primero el mensaje principal."
+          ],
+          "reflection": "¿Tu mirada sigue el recorrido que habías previsto?"
+        },
+        {
+          "day": 4,
+          "title": "Construye contraste",
+          "goal": "Haz que lo importante se distinga.",
+          "steps": [
+            "Elige un fondo claro y un color de texto oscuro.",
+            "Usa un tamaño mayor para el título que para el detalle.",
+            "Comprueba que el contenido se entienda también sin color."
+          ],
+          "reflection": "¿Hay un elemento que compita con el título?"
+        },
+        {
+          "day": 5,
+          "title": "Usa imágenes con intención",
+          "goal": "Relaciona la imagen con el mensaje.",
+          "steps": [
+            "Elige una imagen propia, un dibujo o un símbolo autorizado.",
+            "Explica qué aporta al mensaje.",
+            "Prueba la composición con y sin esa imagen."
+          ],
+          "reflection": "¿La imagen ayuda a comprender o solo llena espacio?"
+        },
+        {
+          "day": 6,
+          "title": "Prepara una versión móvil",
+          "goal": "Revisa la pieza en el dispositivo de uso.",
+          "steps": [
+            "Exporta la pieza como una imagen cuadrada.",
+            "Ábrela en un teléfono o en una ventana pequeña.",
+            "Corrige el texto que exija ampliar demasiado."
+          ],
+          "reflection": "¿Se distingue la acción principal en pocos segundos?"
+        },
+        {
+          "day": 7,
+          "title": "Entrega una versión revisada",
+          "goal": "Recoge una observación y toma una decisión.",
+          "steps": [
+            "Pide a alguien que describa el mensaje sin explicárselo.",
+            "Compara su interpretación con tu objetivo.",
+            "Envía una versión revisada e indica una mejora concreta."
+          ],
+          "reflection": "¿Qué cambiarías en el siguiente anuncio?"
+        }
+      ]
+    },
+    {
+      "id": "portafolio",
+      "title": "Tu primer caso de portafolio",
+      "description": "Cuenta el problema, tus decisiones y lo aprendido con una pieza propia.",
+      "days": [
+        {
+          "day": 1,
+          "title": "Selecciona un trabajo",
+          "goal": "Elige una experiencia que puedas explicar.",
+          "steps": [
+            "Revisa las piezas que creaste durante la ruta.",
+            "Elige una donde puedas mostrar una decisión y una mejora.",
+            "Reúne el boceto y la versión final."
+          ],
+          "reflection": "¿Qué demuestra este trabajo sobre tu forma de aprender?"
+        },
+        {
+          "day": 2,
+          "title": "Describe el contexto",
+          "goal": "Explica para quién y para qué diseñaste.",
+          "steps": [
+            "Escribe quién usaría la pieza.",
+            "Describe el problema en dos frases sin exagerar resultados.",
+            "Aclara si el encargo fue real o una práctica ficticia."
+          ],
+          "reflection": "¿Una persona que no conoce el proyecto entendería el objetivo?"
+        },
+        {
+          "day": 3,
+          "title": "Explica dos decisiones",
+          "goal": "Conecta las elecciones visuales con el propósito.",
+          "steps": [
+            "Elige una decisión de color y otra de jerarquía o forma.",
+            "Describe qué alternativa consideraste.",
+            "Explica por qué elegiste la versión actual."
+          ],
+          "reflection": "¿Puedes justificar las decisiones sin decir solo que te gustan?"
+        },
+        {
+          "day": 4,
+          "title": "Muestra una iteración",
+          "goal": "Haz visible el aprendizaje entre versiones.",
+          "steps": [
+            "Pon el boceto y la versión final uno al lado del otro.",
+            "Señala una diferencia que mejore la lectura.",
+            "Escribe qué observación motivó ese cambio."
+          ],
+          "reflection": "¿La comparación muestra una mejora que otros puedan observar?"
+        },
+        {
+          "day": 5,
+          "title": "Cuenta el proceso con honestidad",
+          "goal": "Distingue resultados observados y objetivos.",
+          "steps": [
+            "Anota qué comentarios recibiste realmente.",
+            "Evita afirmar que aumentaste ventas si no lo mediste.",
+            "Escribe una limitación y una próxima prueba."
+          ],
+          "reflection": "¿Tu caso ayuda a confiar en lo que cuentas?"
+        },
+        {
+          "day": 6,
+          "title": "Arma una página",
+          "goal": "Reúne el caso con una lectura sencilla.",
+          "steps": [
+            "Ordena contexto, objetivo, decisiones, pieza y aprendizaje.",
+            "Usa títulos claros y evita bloques largos de texto.",
+            "Revisa la página en una pantalla pequeña."
+          ],
+          "reflection": "¿Se entiende el caso sin una explicación en voz alta?"
+        },
+        {
+          "day": 7,
+          "title": "Presenta tu siguiente paso",
+          "goal": "Usa la experiencia para decidir qué explorar.",
+          "steps": [
+            "Ensaya una presentación de un minuto del caso.",
+            "Envía la página para recibir una devolución concreta.",
+            "Elige una habilidad que te gustaría profundizar después."
+          ],
+          "reflection": "¿Seguirías practicando esta actividad aunque aún no sea un trabajo?"
+        }
+      ]
+    }
+  ]
+}

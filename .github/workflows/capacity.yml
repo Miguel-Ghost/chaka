@@ -1,0 +1,23 @@
+name: Capacity acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      virtual_users:
+        description: Usuarios virtuales (1–1000)
+        default: "100"
+        required: true
+permissions:
+  contents: read
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CAPACITY_INPUT_VUS: ${{ inputs.virtual_users }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: "24"}
+      - name: Banco aislado de 10 000 cuentas
+        run: node scripts/capacity.mjs "--vus=$CAPACITY_INPUT_VUS"

@@ -1,0 +1,13 @@
+{
+  "version": "3.0.0",
+  "bootstrapConcurrent": true,
+  "restartsAtFirstBoot": {
+    "app": 0,
+    "app2": 0
+  },
+  "secureCookie": true,
+  "sessionAcrossInstances": true,
+  "privateFileAcrossInstances": true,
+  "sessionAndProgressAfterRestart": true,
+  "backupRestoreWithAttachment": true
+}

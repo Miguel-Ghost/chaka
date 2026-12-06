@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: pe.chaka.LocalInboxTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.501 s -- in pe.chaka.LocalInboxTest

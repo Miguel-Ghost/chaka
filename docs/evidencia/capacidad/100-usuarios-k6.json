@@ -1,0 +1,150 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 7298,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 7298,
+            "rate": 62.80618898378396
+        },
+        "http_req_receiving": {
+            "med": 0.903006,
+            "max": 10.985438,
+            "p(90)": 1.895439,
+            "p(95)": 2.29574705,
+            "avg": 1.0435515659084638,
+            "min": -9.194449
+        },
+        "iteration_duration": {
+            "avg": 1531.7938709356138,
+            "min": 1013.597431,
+            "med": 1530.320126,
+            "max": 2436.063278,
+            "p(90)": 1931.8113068,
+            "p(95)": 1983.87180195
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 18.27323494793097,
+            "min": 6.798373,
+            "med": 14.0633085,
+            "max": 383.078991,
+            "p(90)": 25.075967900000006,
+            "p(95)": 32.710609399999996
+        },
+        "http_req_blocked": {
+            "med": 0.006156,
+            "max": 18.890324,
+            "p(90)": 0.0145893,
+            "p(95)": 0.020161099999999987,
+            "avg": 0.023424271444231256,
+            "min": 0.001673
+        },
+        "http_req_waiting": {
+            "avg": 17.18872702123869,
+            "min": 6.694262,
+            "med": 12.9552885,
+            "max": 381.916377,
+            "p(90)": 23.633615,
+            "p(95)": 31.186157249999965
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 100
+        },
+        "data_received": {
+            "count": 13786144,
+            "rate": 118642.80151023011
+        },
+        "data_sent": {
+            "count": 1588586,
+            "rate": 13671.284260481423
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 18.776463,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.011018739106604548,
+            "min": 0
+        },
+        "http_req_sending": {
+            "min": 0.005872,
+            "med": 0.0352355,
+            "max": 2.088558,
+            "p(90)": 0.07468810000000004,
+            "p(95)": 0.09731995,
+            "avg": 0.04095636078377635
+        },
+        "checks": {
+            "passes": 7198,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 18.27323494793097,
+            "min": 6.798373,
+            "med": 14.0633085,
+            "max": 383.078991,
+            "p(90)": 25.075967900000006,
+            "p(95)": 32.710609399999996,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "vus_max": {
+            "value": 100,
+            "min": 100,
+            "max": 100
+        },
+        "iterations": {
+            "count": 4644,
+            "rate": 39.96601009053065
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "estado correcto": {
+                "name": "estado correcto",
+                "path": "::estado correcto",
+                "id": "205a692f92ccb27c049ff8ae95acef49",
+                "passes": 4644,
+                "fails": 0
+            },
+            "avance guardado": {
+                "path": "::avance guardado",
+                "id": "4848c7fea46981c5ede8f293077b7ef8",
+                "passes": 1584,
+                "fails": 0,
+                "name": "avance guardado"
+            },
+            "archivo privado disponible": {
+                "name": "archivo privado disponible",
+                "path": "::archivo privado disponible",
+                "id": "1c820369c8677df04bec4e8a16653860",
+                "passes": 970,
+                "fails": 0
+            }
+        }
+    }
+}

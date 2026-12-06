@@ -1,0 +1,119 @@
+name: chaka-capacity-v3
+services:
+  db:
+    image: postgres:17.12-alpine
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: chaka_load_capacity
+      POSTGRES_USER: chaka_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    command:
+      ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=100"]
+    volumes:
+      [
+        "capacity_db:/var/lib/postgresql/data",
+        "./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-chaka.sh:ro",
+      ]
+    healthcheck:
+      {
+        test: ["CMD-SHELL", "pg_isready -U chaka_admin -d chaka_load_capacity"],
+        interval: 3s,
+        timeout: 2s,
+        retries: 30,
+      }
+  redis:
+    image: redis:7.4-alpine
+    mem_limit: 256m
+    environment: { REDIS_PASSWORD: "${REDIS_PASSWORD:?}" }
+    command:
+      [
+        "sh",
+        "-c",
+        'exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory 128mb --maxmemory-policy noeviction --appendonly yes',
+      ]
+    healthcheck:
+      {
+        test:
+          [
+            "CMD-SHELL",
+            'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG',
+          ],
+        interval: 3s,
+        timeout: 2s,
+        retries: 30,
+      }
+  seed:
+    image: chaka:3.0.0-capacity
+    mem_limit: 768m
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      SPRING_PROFILES_ACTIVE: local,capacity-fixture
+      CHAKA_CAPACITY_SEED: "true"
+      DATABASE_URL: jdbc:postgresql://db:5432/chaka_load_capacity
+      DATABASE_USER: chaka_app
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?}
+      PUBLIC_ORIGIN: http://127.0.0.1:9090
+      BOOTSTRAP_ADMIN_EMAIL: capacity-admin@chaka.test
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?}
+    volumes: ["capacity_fixtures:/app/fixtures"]
+  app: &app
+    image: chaka:3.0.0
+    mem_limit: 768m
+    ports: ["127.0.0.1:9091:8080"]
+    depends_on:
+      {
+        seed: { condition: service_completed_successfully },
+        redis: { condition: service_healthy },
+      }
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DATABASE_URL: jdbc:postgresql://db:5432/chaka_load_capacity
+      DATABASE_USER: chaka_app
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?}
+      PUBLIC_ORIGIN: https://capacity.chaka.test
+      RATE_LIMIT_STORE: redis
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+      MAIL_MODE: smtp
+      MAIL_FROM: Chaka <no-reply@chaka.test>
+      SUPPORT_EMAIL: support@chaka.test
+      SMTP_HOST: smtp.invalid
+      SMTP_USERNAME: test-only
+      SMTP_PASSWORD: test-only
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  app2:
+    <<: *app
+    ports: ["127.0.0.1:9092:8080"]
+  proxy:
+    image: caddy:2-alpine
+    depends_on: [app, app2]
+    ports: ["127.0.0.1:9090:8080"]
+    volumes: ["./deploy/Caddyfile.capacity:/etc/caddy/Caddyfile:ro"]
+    mem_limit: 256m
+  load:
+    profiles: [tools]
+    image: grafana/k6:latest
+    user: "0:0"
+    volumes:
+      [
+        "capacity_fixtures:/fixtures:ro",
+        "./tests/capacity:/scripts:ro",
+        "./.capacity-local/results:/results",
+      ]
+    environment:
+      { BASE_URL: "http://proxy:8080", CAPACITY_VUS: "${CAPACITY_VUS:-100}" }
+    command:
+      [
+        "run",
+        "--quiet",
+        "--summary-export=/results/summary.json",
+        "/scripts/journey.js",
+      ]
+volumes:
+  capacity_db:
+  capacity_fixtures:

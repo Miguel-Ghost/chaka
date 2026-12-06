@@ -1,0 +1,5 @@
+const origin=process.argv[2];if(!origin||!origin.startsWith('https://'))throw new Error('Uso: node scripts/check-deployment.mjs https://tu-dominio');
+const url=new URL(origin);if(url.pathname!=='/'||url.search||url.hash)throw new Error('Indica el origen, sin rutas ni parámetros.');
+for(const p of ['/','/api/health','/manifest.webmanifest','/sw.js','/actuator/health/readiness']){const r=await fetch(new URL(p,url),{redirect:'manual',signal:AbortSignal.timeout(15000)});if(r.status!==200)throw new Error(p+' devolvió '+r.status);if(p==='/'&&!r.headers.has('strict-transport-security'))throw new Error('Falta Strict-Transport-Security');console.log(p+': OK')}
+const session=await fetch(new URL('/api/auth/csrf',url),{signal:AbortSignal.timeout(15000)});const cookies=session.headers.getSetCookie();if(!cookies.some(c=>/HttpOnly/i.test(c)&&/Secure/i.test(c)&&/SameSite=Lax/i.test(c)))throw new Error('No se encontró una cookie de sesión con Secure, HttpOnly y SameSite=Lax');
+console.log('HTTPS, recursos, disponibilidad y atributos de sesión: OK. Aún debes comprobar correo y el pago autorizado de aceptación en el entorno del proveedor.');

@@ -1,0 +1,17 @@
+frontend/node_modules
+node_modules
+.capacity-local
+test-results
+playwright-report
+frontend/dist
+backend/build
+backend/target
+backend/src/main/resources/static
+data
+.test-data*
+backups
+.env
+.env.*
+!.env.example
+*.log
+.git

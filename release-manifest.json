@@ -1,0 +1,741 @@
+{
+  "version": "3.0.0",
+  "date": "2026-12-06",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 238,
+      "sha256": "a541ea9a41d57fc5a57ab5bdc0e4d2cb468c843032ff1382901c6985712e5776"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 885,
+      "sha256": "e03eed4de411276d11785804b0c42b435cbea9cb1028ad9a46ee9d39eae7975f"
+    },
+    {
+      "path": ".github/workflows/capacity.yml",
+      "bytes": 615,
+      "sha256": "f0e8555172b22469bdfc256a670508ec250168626239ab403bfedbe030e9862c"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 1526,
+      "sha256": "a3c341165890edf4587b74f9471a7090e1c79e3e91e27a5b25d7d3d1ed5edbcc"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 326,
+      "sha256": "2a02194a3397eafabcc463789d2d8ad3c7fe2b8288048666743bdeb5963e8561"
+    },
+    {
+      "path": "backend/build/chaka-server.jar",
+      "bytes": 48436289,
+      "sha256": "06bbffffd5145979a8dc5482ee8ede7c665e0dce5478f4222179a84d91d3db20"
+    },
+    {
+      "path": "backend/pom.xml",
+      "bytes": 3006,
+      "sha256": "0ac13c02c6785e7f63bd809f242b539beb2c9de05e9f1b75bcb4d565631415e6"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/Accounts.java",
+      "bytes": 13553,
+      "sha256": "7386c3798d1cd0bf7cf54693d3519d0e176dddf2f65010c051037b913776e921"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/AiGateway.java",
+      "bytes": 157,
+      "sha256": "ebc969481fedfcf2ee25dd30f93120922825f72ae825ac4eb700a18f87eba0f9"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/ApiErrors.java",
+      "bytes": 2443,
+      "sha256": "6546c90237ca232a987d93548f570aee5e400e6bfad6caecd7ed1c1a6ad67015"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/ApiException.java",
+      "bytes": 383,
+      "sha256": "dbfdef7b9a1983ef27727a0af15ca78b52e0ddf35424890300a942a23df0153a"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/AppController.java",
+      "bytes": 6976,
+      "sha256": "19b3cc60e1e828f34e62e9b4ad18684dfdf93f64cc923f65b585d32cbc3fa885"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/AuthController.java",
+      "bytes": 5242,
+      "sha256": "c9f0aaeb054cb3ab20133ae18df8eafd262674c7da348f2e62f65efef6e4f167"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/BillingController.java",
+      "bytes": 1736,
+      "sha256": "b44ea8a512a243b6119777bc99963643dbfae2d36370aa41fa65e860ced237ae"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/BillingService.java",
+      "bytes": 11555,
+      "sha256": "945d6714658700a4a42276f68b6dc3848adfc7bbfdcebecd940f364d73a60a98"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/ChakaApplication.java",
+      "bytes": 683,
+      "sha256": "1e6f8b0ac09d90db0e0e1bd39c602972588e1cb32b3ac22b3a12dc7f3d0e16fa"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/LibraryController.java",
+      "bytes": 1807,
+      "sha256": "0fc58454e4afc419a27639e3642f1ecb3309c324b5c7260f528fa6d5310d85bc"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/LocalInbox.java",
+      "bytes": 1500,
+      "sha256": "5263b0af00e68603a718fc9e4129ad2a8d137f1e36597091427ec28a6d6b401c"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/MailOutbox.java",
+      "bytes": 2826,
+      "sha256": "2e505b26e2770d6fc787bdba1f0aac046e15587afcdf762d938bba936b82b0a1"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/MercadoPagoGateway.java",
+      "bytes": 2048,
+      "sha256": "7cf1ec882bdb3c7081bd8974e8a2a9fac1fbcd805408ac22ada29350a275c71b"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/OpenAiGateway.java",
+      "bytes": 5580,
+      "sha256": "5dedb82212cfd58114beb2dddbdd532719d62fb6cf7cf40a5797efc5c44b4210"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/PaymentGateway.java",
+      "bytes": 230,
+      "sha256": "bcbadcc9a8109343133547bd8e251b0599d2315da547b67191a4f70acce2ffeb"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/PracticeController.java",
+      "bytes": 5208,
+      "sha256": "9d65967e4729a39592cd3c37eaaeefaf1740807176632d5c681bdc41c3ec386a"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/PublicResources.java",
+      "bytes": 555,
+      "sha256": "469c671b7cd55ec725ca532747968e68652fcdbd789fbe5dab3a4f43ba803029"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/RedisResources.java",
+      "bytes": 384,
+      "sha256": "c7cb07c77d9384ef92bc8bb1bb0a1045d3d89050d203e0600fddc6e830acb86b"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/RequestGuard.java",
+      "bytes": 5490,
+      "sha256": "e7d29a8c53f86e74ae4420bee1b63822214ad554453cad7a257e888e008b9a3d"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/SecurityConfig.java",
+      "bytes": 3937,
+      "sha256": "8704c670c2ed8c613b7466ded9d3aa6e9069c1b87c2ee4126637eb3d8f0f3643"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/Settings.java",
+      "bytes": 3576,
+      "sha256": "f875cde6a3ce49845fdd208afefcf4ba560ec8d3fb1cc167d3afd74fa64d8b3a"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/SharedRateLimit.java",
+      "bytes": 1595,
+      "sha256": "83149930c7ea4c72cbd42e507af492d5ef63bcaef42be0937d647877d81d9b6d"
+    },
+    {
+      "path": "backend/src/main/java/pe/chaka/WorkspaceService.java",
+      "bytes": 17412,
+      "sha256": "7bd05828c1d99014702ad98a96e854cd1a4210f14c42e0aceff594c688f94780"
+    },
+    {
+      "path": "backend/src/main/resources/application-prod.properties",
+      "bytes": 594,
+      "sha256": "22401e38ac067c949d59ddcf7b8c4b738f59389e81bffbd99e023ec862d228c1"
+    },
+    {
+      "path": "backend/src/main/resources/application.properties",
+      "bytes": 2983,
+      "sha256": "549f139370dafc4416d20f172709055c20ba7cc32b5126eb6915a655ee2b740a"
+    },
+    {
+      "path": "backend/src/main/resources/catalog.json",
+      "bytes": 5016,
+      "sha256": "7fa09ae103ca6634732ac5f59907c9c61ea77f0cf49826b77c5ad342848e0c83"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__accounts_and_workspaces.sql",
+      "bytes": 2827,
+      "sha256": "1d48a2a0349676c48c10a399e54032753fc07eeed60246895d33439c887a8dc7"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__persistent_sessions.sql",
+      "bytes": 882,
+      "sha256": "370f71898fee2c4421fecc8ef448387bce7fc845fc79f3d3b492d9875306569e"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__capacity_indexes.sql",
+      "bytes": 501,
+      "sha256": "71951bb29b19b8a4411bcb97030660906ef104d594cef960d7efe6fa9e334347"
+    },
+    {
+      "path": "backend/src/main/resources/library.json",
+      "bytes": 10697,
+      "sha256": "cbe4cba02253f72631b7e2e8f4830d1473b288bd62d2894629a92f26834a8ef7"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/capacity/CapacitySeed.java",
+      "bytes": 6642,
+      "sha256": "e64499d6d2fd3531a172ceb3f64cd391ca68f055ff26ada3ce6f037ea5c9c9d4"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/LocalInboxTest.java",
+      "bytes": 1866,
+      "sha256": "511ad76745000000f9794e11e7f3fb08da7f45e7b3e8eb454d488355f77a9de8"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/MailOutboxTest.java",
+      "bytes": 3608,
+      "sha256": "0dafaca3a6eb7cd88ee8b2ce8239dbdf6ef9ec85c126d5341206a1a220529847"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/ProductionFlowTest.java",
+      "bytes": 21465,
+      "sha256": "91ac1e5aecbda73cb0af5e34d6b347b2184db7babbf126cf79f119a304e83907"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/ProductionSettingsTest.java",
+      "bytes": 2480,
+      "sha256": "0689aefc77f3e20ef9d69a8b651dfc8b2780504d58fd6e27e236bd68e262260c"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/SharedRateLimitTest.java",
+      "bytes": 2628,
+      "sha256": "64602be24942564457b87f234813ea6e69a4adfbe562d2eaab11292e502f2dc6"
+    },
+    {
+      "path": "backend/src/test/java/pe/chaka/WebhookSignatureTest.java",
+      "bytes": 1539,
+      "sha256": "c58c076d151e095e312798da978faff4fe7eae8bfc3a4c1a1f6899d93a34dc9a"
+    },
+    {
+      "path": "compose.capacity.yaml",
+      "bytes": 3518,
+      "sha256": "f87f03b03b7f7145a5ccce0b795ee7002c728bb418090254e62361ec886825f4"
+    },
+    {
+      "path": "compose.production.yaml",
+      "bytes": 4076,
+      "sha256": "a5c6b1a979c1e0fc5998b60d97bad09f1c0c35fe4b2e47ff46640e3f47c1b093"
+    },
+    {
+      "path": "compose.yaml",
+      "bytes": 470,
+      "sha256": "20670c8256157fe74d06f667c41671b9306b3b6645088da9dc54f636db49455d"
+    },
+    {
+      "path": "deploy/Caddyfile",
+      "bytes": 798,
+      "sha256": "4f8b97c4d5c4a8b45633d4737a773086d560e63a1b2cfe136423b2366f69b171"
+    },
+    {
+      "path": "deploy/Caddyfile.capacity",
+      "bytes": 538,
+      "sha256": "50fc09506f06ba24fe0447fc8737b58220402a97eb4d4de48ea617d65d9230ee"
+    },
+    {
+      "path": "deploy/Healthcheck.java",
+      "bytes": 482,
+      "sha256": "bb76e63eae16816ce259fbe3e0b2e27dbe88f17c9358ce601ee18ffa96a8625d"
+    },
+    {
+      "path": "deploy/init-db.sh",
+      "bytes": 379,
+      "sha256": "c23b7fec9f1e39bc972c2c18dac5e1ac746e00653d1e977b6406c1fd2ee4b597"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 1447,
+      "sha256": "a2e442f17a19c95a41980623a77b2e9508cfe570f2d301ee3186e2d21b4729ca"
+    },
+    {
+      "path": "docs/CAPACIDAD_10000.md",
+      "bytes": 7564,
+      "sha256": "ec2d00a1282f84379af9b26bf1b6fd5c83942abc25e4b7d8fd91d48a068d826c"
+    },
+    {
+      "path": "docs/DEMO.md",
+      "bytes": 1939,
+      "sha256": "df3e12b1d2117b95f30203dd590c6cb2ee3ab0309d42b73157ced7e181eacadf"
+    },
+    {
+      "path": "docs/evidencia/capacidad/100-usuarios-k6.json",
+      "bytes": 4181,
+      "sha256": "b922107f4eb07a87322c2e0053b36dad7f4a41e3c0a3a958682dd31a18e1dfa6"
+    },
+    {
+      "path": "docs/evidencia/capacidad/100-usuarios-report.json",
+      "bytes": 1397,
+      "sha256": "8cab3da8e29ad881ccddb01e781d9a205ced84bc0fd7b2ff8397fda1a64a084c"
+    },
+    {
+      "path": "docs/evidencia/capacidad/1000-usuarios-carga-sin-errores-k6.json",
+      "bytes": 4165,
+      "sha256": "dbdcbe2d4376c416d97472d134e63ec78b8bf30a2c2e85577000113bbf120c76"
+    },
+    {
+      "path": "docs/evidencia/capacidad/1000-usuarios-final-k6.json",
+      "bytes": 4209,
+      "sha256": "383f9022229c8d3dcdfa323f79c4e419704ff5e6a46fdb06347ed887db2da1b4"
+    },
+    {
+      "path": "docs/evidencia/capacidad/1000-usuarios-final-report.json",
+      "bytes": 1426,
+      "sha256": "18999e6044a0d14fd775152a0aaafc6b5454dfb6cc6af370afeb075de24a58f1"
+    },
+    {
+      "path": "docs/evidencia/capacidad/1000-usuarios-inicial-k6.json",
+      "bytes": 4253,
+      "sha256": "36a6423f62b698f2273210650cf456bdac941500fc9ace4f6d91b0f4e531bdc2"
+    },
+    {
+      "path": "docs/evidencia/capacidad/1000-usuarios-inicial-report.json",
+      "bytes": 1441,
+      "sha256": "7dfccf410a9a7e73768550d5537626ea12d1fc30761ca0b4e15ca64e109adf75"
+    },
+    {
+      "path": "docs/evidencia/capacidad/rendimiento.png",
+      "bytes": 28510,
+      "sha256": "225ce120149ce417014af99d51d52d6f23beaf5998f50684df96c32ececec5d4"
+    },
+    {
+      "path": "docs/evidencia/capacidad/rendimiento.svg",
+      "bytes": 3547,
+      "sha256": "9c99df0079d209e57de2630b60750aa0328a421789d0d5ae36a577a439ed495c"
+    },
+    {
+      "path": "docs/evidencia/desktop-00-portada.png",
+      "bytes": 223382,
+      "sha256": "9a34053025f81d2770be2eaf5d676dd0970e2bcc708508bb930573aad4bf3a77"
+    },
+    {
+      "path": "docs/evidencia/desktop-01-inicio.png",
+      "bytes": 201415,
+      "sha256": "ec0b5747686c529623c9e4ee75fae104af9259cbc8197870f0c1f9ffb71ddfd7"
+    },
+    {
+      "path": "docs/evidencia/desktop-02-taller.png",
+      "bytes": 103814,
+      "sha256": "e86af0b581b2e5dfe25e8050e9f3bad94a5dc65b641d8a2ddfb2c646b5d8836b"
+    },
+    {
+      "path": "docs/evidencia/desktop-03-offline.png",
+      "bytes": 199135,
+      "sha256": "0c146367c0b8737120dc652bf599f4f23bbbd2e507c99aa171f8991194f964de"
+    },
+    {
+      "path": "docs/evidencia/desktop-04-progreso.png",
+      "bytes": 124702,
+      "sha256": "fc87bb94f561b4a0378bd9a67781d0370f572c6f4762122c05fca60a805d50cd"
+    },
+    {
+      "path": "docs/evidencia/desktop-05-equipo.png",
+      "bytes": 75679,
+      "sha256": "8edf60c506a5c2d5dad095c068081247a19dc528ab68ec95de2f0b43abe34a83"
+    },
+    {
+      "path": "docs/evidencia/mobile-00-portada.png",
+      "bytes": 161782,
+      "sha256": "b15f1c663658e23ac48ad5c616097dba2e411a1e0de7280a20e462333f89072d"
+    },
+    {
+      "path": "docs/evidencia/mobile-01-inicio.png",
+      "bytes": 133458,
+      "sha256": "860f9078efcd87d1d5358426f115c200602b95065745dde6bd7d4aa774d4fd69"
+    },
+    {
+      "path": "docs/evidencia/mobile-02-taller.png",
+      "bytes": 69547,
+      "sha256": "85236657be351021d182f8f730f82af952e64b997a4bae80c6390a566acb93ad"
+    },
+    {
+      "path": "docs/evidencia/mobile-03-offline.png",
+      "bytes": 128929,
+      "sha256": "5a5ecd18433d9a85245657a5cb6288e66ec7fb6715316474bd5df68a0d03efb1"
+    },
+    {
+      "path": "docs/evidencia/mobile-04-progreso.png",
+      "bytes": 87243,
+      "sha256": "9161e5310893b57c6293b61b49ee8840bd76ef15f05b26273b92df0033611951"
+    },
+    {
+      "path": "docs/evidencia/mobile-05-equipo.png",
+      "bytes": 47141,
+      "sha256": "198a8d097e67bba41ba216865dfad3f9f61e02aea741fbd0b1b1a26fc1052253"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.LocalInboxTest.txt",
+      "bytes": 300,
+      "sha256": "2ead33d76c8858e15866f73ac553ccff5fd2e38c72bc6cd595884ff972a8285c"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.MailOutboxTest.txt",
+      "bytes": 300,
+      "sha256": "20ff0e4522eaeecedffa523fc241dc8e29f782ab5331666401520b447229a4a6"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.ProductionFlowTest.txt",
+      "bytes": 308,
+      "sha256": "656bd87faf4fae89c9a09be2d334124ad39f7d5d29f8b2f6f0a64a07f924678c"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.ProductionSettingsTest.txt",
+      "bytes": 316,
+      "sha256": "71776d426401c7715d3c675a1210b7130b7129c65215c4c303d86533a8f39810"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.SharedRateLimitTest.txt",
+      "bytes": 310,
+      "sha256": "4ee52617b124a073f226c85b38c78210c658e2a57a46a8349899289882954ef9"
+    },
+    {
+      "path": "docs/evidencia/pe.chaka.WebhookSignatureTest.txt",
+      "bytes": 312,
+      "sha256": "ac5fd2fa4c25aebf6e8db3010865aabd8936bef21da6171167a3bb813d1a1833"
+    },
+    {
+      "path": "docs/evidencia/portada-profesional-desktop.png",
+      "bytes": 112683,
+      "sha256": "b46c65949ba3cc7e696e58aff9c9f9509c537c7699537c371dd5946cfe12a036"
+    },
+    {
+      "path": "docs/evidencia/portada-profesional-mobile.png",
+      "bytes": 160459,
+      "sha256": "cb2b5c53f6152adbbe86582740ac4f93ae803456f5fc17905ae01bb372845cbc"
+    },
+    {
+      "path": "docs/evidencia/portada-profesional-small.png",
+      "bytes": 160375,
+      "sha256": "60493073db238a7ddaa2aa3626f71d63bb991b79ef4831c566f71b378cb6870e"
+    },
+    {
+      "path": "docs/evidencia/produccion-v3.json",
+      "bytes": 293,
+      "sha256": "3201fa9b3c339f96a8f149da6bcfca398269a4f3dd377eb698e8e8303a30bfed"
+    },
+    {
+      "path": "docs/evidencia/verificacion.json",
+      "bytes": 4759,
+      "sha256": "5bc7c7e143dd9e34faf3767a3dfe82a6b5376b9c2964a89185cc8026ac1fb93e"
+    },
+    {
+      "path": "docs/PRODUCCION.md",
+      "bytes": 9723,
+      "sha256": "f97f4426ddaf60ce800efcab24a366575540391ba5d0469d8ce897bde74ca04b"
+    },
+    {
+      "path": "docs/REACT-DOM-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "docs/REACT-LICENSE.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "docs/RESULTADOS_CARGA.md",
+      "bytes": 2741,
+      "sha256": "b76b0dc5b3d1b6db8aa8a8f89c6a7d13fa8f4a63a6134b56e71ce2ca34fbe45c"
+    },
+    {
+      "path": "docs/VERIFICACION.md",
+      "bytes": 3305,
+      "sha256": "0edd0c9e9d6c3a36311cd8bcf41ecde792eb5797e5588061074264a1e1cb9c45"
+    },
+    {
+      "path": "frontend/dist/assets/index-CXX0dMF5.css",
+      "bytes": 66396,
+      "sha256": "eaa3ae430edef5a8f28cc29a0901a0122564f4d2df3914b7bab4cc2dd66689e4"
+    },
+    {
+      "path": "frontend/dist/assets/index-kzgm8d8U.js",
+      "bytes": 322205,
+      "sha256": "2a218da0178dd2ae64021e64f0a6041df5e83186432ef9bba8e3ea52746249a8"
+    },
+    {
+      "path": "frontend/dist/icon.svg",
+      "bytes": 343,
+      "sha256": "11e34a50cb70d88a449519fb9b1954ee2eb6ebf757eb7b43ce4be51350cbcf27"
+    },
+    {
+      "path": "frontend/dist/icons/icon-192.png",
+      "bytes": 1314,
+      "sha256": "a26e657b5c846eccb8aa21b28963c4b2873e009584316baead09d38fd3e86588"
+    },
+    {
+      "path": "frontend/dist/icons/icon-512.png",
+      "bytes": 4028,
+      "sha256": "52b7259160a1a38c5f60273b1fc6824cfb4d9b00885da2a1d794334985dbd891"
+    },
+    {
+      "path": "frontend/dist/icons/maskable-512.png",
+      "bytes": 3872,
+      "sha256": "5d28c21bcf22a9130f838fdba332d81bfd17e09dd8fd553d8e6503bacbc451d2"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "bytes": 700,
+      "sha256": "3364643ac028e0c9cea8c9d2227276d74f0c44052599115c9f1102ac3068cc66"
+    },
+    {
+      "path": "frontend/dist/kit-reto-diseno.pdf",
+      "bytes": 5396,
+      "sha256": "5fa81400e7a75d3eb00ca9a3f5289c99fae2759e7617e1efff9d301358bb5dc1"
+    },
+    {
+      "path": "frontend/dist/manifest.webmanifest",
+      "bytes": 569,
+      "sha256": "5cf2cd367f0bb5aba3c01bd22fb6c20775b2b897b4d1e11c41b195bfbf39e296"
+    },
+    {
+      "path": "frontend/dist/sw.js",
+      "bytes": 1070,
+      "sha256": "40f76f9584c1756992ca180491456e9a6527bff18834dab9be172f315398d75a"
+    },
+    {
+      "path": "frontend/index.html",
+      "bytes": 601,
+      "sha256": "5fe8e7e8c0613270ed16d2ed3a826bb1b29f77fc8ce8ee2cd0cd9b186acdaf98"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 28130,
+      "sha256": "0aa9d43a29e9d0b4763eca6162916e139893a1edf4257fa035f7fc90bee4dd4c"
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 433,
+      "sha256": "ec97b505243e77a7b5ab4306b0e33d33ff7c8a4a978b9601f6cd52c40c892d5a"
+    },
+    {
+      "path": "frontend/public/icon.svg",
+      "bytes": 343,
+      "sha256": "11e34a50cb70d88a449519fb9b1954ee2eb6ebf757eb7b43ce4be51350cbcf27"
+    },
+    {
+      "path": "frontend/public/icons/icon-192.png",
+      "bytes": 1314,
+      "sha256": "a26e657b5c846eccb8aa21b28963c4b2873e009584316baead09d38fd3e86588"
+    },
+    {
+      "path": "frontend/public/icons/icon-512.png",
+      "bytes": 4028,
+      "sha256": "52b7259160a1a38c5f60273b1fc6824cfb4d9b00885da2a1d794334985dbd891"
+    },
+    {
+      "path": "frontend/public/icons/maskable-512.png",
+      "bytes": 3872,
+      "sha256": "5d28c21bcf22a9130f838fdba332d81bfd17e09dd8fd553d8e6503bacbc451d2"
+    },
+    {
+      "path": "frontend/public/kit-reto-diseno.pdf",
+      "bytes": 5396,
+      "sha256": "5fa81400e7a75d3eb00ca9a3f5289c99fae2759e7617e1efff9d301358bb5dc1"
+    },
+    {
+      "path": "frontend/public/manifest.webmanifest",
+      "bytes": 569,
+      "sha256": "5cf2cd367f0bb5aba3c01bd22fb6c20775b2b897b4d1e11c41b195bfbf39e296"
+    },
+    {
+      "path": "frontend/scripts/build-sw.mjs",
+      "bytes": 1630,
+      "sha256": "b7b19d2ce66e0f909840791dbbf3844477093308294a8640314c3e8dd7a7fe8c"
+    },
+    {
+      "path": "frontend/src/account.css",
+      "bytes": 8517,
+      "sha256": "35a402c6234183ae39c8345ad3d706c778cdbc8c57f1f5aa85f70baccaa82d49"
+    },
+    {
+      "path": "frontend/src/AccountPages.jsx",
+      "bytes": 38229,
+      "sha256": "55618f05d4a11834f25838898cdf64894fe45e0bb69e3231c2f3df7ec3d3b5b9"
+    },
+    {
+      "path": "frontend/src/api.js",
+      "bytes": 1910,
+      "sha256": "dcb8075e48a5f3b0e82a74c7f56416064a9149cc42a4bb3cff77db4c5afe9e0b"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "bytes": 56185,
+      "sha256": "3a1727cd2863733b65008dd739e66cd40cb910d1abc851eb056754f67a555700"
+    },
+    {
+      "path": "frontend/src/AppBoundary.jsx",
+      "bytes": 2323,
+      "sha256": "a11ac4bb85271a3a9497c4621eddc7e5ceff12aeeab0f8a7121e3cec4eae8fac"
+    },
+    {
+      "path": "frontend/src/ContinuityPages.jsx",
+      "bytes": 15585,
+      "sha256": "efa724bb50f404622642382ee31a03229ee8c8f414b4125a49aa853792404bd2"
+    },
+    {
+      "path": "frontend/src/domain.js",
+      "bytes": 5585,
+      "sha256": "03e96390d0f4950825c98dcbca10e03a03ce98e6e9d71c994fd1de44ee21090c"
+    },
+    {
+      "path": "frontend/src/domain.test.js",
+      "bytes": 2750,
+      "sha256": "98e155bdcad58c080211c96992bc2d2c17070d773869473d5ff8ef1b3d357e11"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "bytes": 414,
+      "sha256": "c13862b37e94a049d158332abc4626429efeef17a3737773591aaf7520a0ece5"
+    },
+    {
+      "path": "frontend/src/professional.css",
+      "bytes": 17180,
+      "sha256": "6c55f9c2213f4fcdc086ab00266da749c6b3a1dfd63d4a880b2935cff3a9115f"
+    },
+    {
+      "path": "frontend/src/Professional.jsx",
+      "bytes": 10683,
+      "sha256": "08f919d4d2eaa15e4268a5e2d962e484b1bd56907560bf13c942e3538f0e51a8"
+    },
+    {
+      "path": "frontend/src/store.jsx",
+      "bytes": 14835,
+      "sha256": "ea89f868cd89e310826745ad7b6e8cd25272d73bcecdc43099d95f15a88cbba7"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "bytes": 59920,
+      "sha256": "15a855d925c2fa13547c94567eb03de2d8e5d5109332a3579f5aab70c1b04ef2"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "bytes": 190,
+      "sha256": "46b3ca9b1b91a7bbd057736da0607ffe8fc66f4eb8b42a993a51901817b9cdab"
+    },
+    {
+      "path": "iniciar-chaka.cmd",
+      "bytes": 430,
+      "sha256": "13d8d89447696a5e534a0876709012d656d502eefc4acd7bd144ef9797494f41"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 1752,
+      "sha256": "c81bae750615100e3e3e6c94adb39238b5ab608915d642bc4c3d4d955b2508b4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 860,
+      "sha256": "a9913979ccfc6538547588b6306c97f102c61085622f1ccd1407d05414ad7f1d"
+    },
+    {
+      "path": "playwright.config.js",
+      "bytes": 1443,
+      "sha256": "5b1dc37ab19a60b735fdfc10c8106672ed5981c19cd2bbcd67d19e968f56e896"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9840,
+      "sha256": "1fb1f1d7757e2463a8226901de5abda3bed996fad2252943402c5ba8913a5b4a"
+    },
+    {
+      "path": "scripts/backup.mjs",
+      "bytes": 1152,
+      "sha256": "bec5125f6a5096fc882615176d8066283b3f123923594d86b2ba3c343df6c54a"
+    },
+    {
+      "path": "scripts/build-backend.mjs",
+      "bytes": 1179,
+      "sha256": "032ece7c5682e1a28ca7b6a1075202d3373ea3a27f0b8ec4dc1f5a5cfae67482"
+    },
+    {
+      "path": "scripts/capacity.mjs",
+      "bytes": 10176,
+      "sha256": "4b79a317c6639286f73cc8ae605c349c655ab65323a51179fb55ce9a6c13f2a2"
+    },
+    {
+      "path": "scripts/check-deployment.mjs",
+      "bytes": 1148,
+      "sha256": "e844eff31c82bd7ecce4d151b377c3427486ad1e10c059e61d898f0d9976b3f4"
+    },
+    {
+      "path": "scripts/create-assets.py",
+      "bytes": 2517,
+      "sha256": "e16fb3b1476aa79199b145386fd649a29515dc7625c7dea293b1288f88c986e5"
+    },
+    {
+      "path": "scripts/maven.mjs",
+      "bytes": 1388,
+      "sha256": "b6f910679da72e44deb7004d090304203da1b3a81c495ba4987291266dc9df1a"
+    },
+    {
+      "path": "scripts/preflight.mjs",
+      "bytes": 2754,
+      "sha256": "2253c0f358f3a15421ffd5b8a9c0fba0f394a9f92af3df8f97a5345e967c3669"
+    },
+    {
+      "path": "scripts/setup-production.mjs",
+      "bytes": 1701,
+      "sha256": "8f449f7acc23e91c08efab3fcc22f8e871ce967f2ae4961c6877d6b47008572f"
+    },
+    {
+      "path": "scripts/start.mjs",
+      "bytes": 622,
+      "sha256": "a917f6a07f81c3d558df9a554ade58d5f1ae8bfc89ba516244ac496110d23e07"
+    },
+    {
+      "path": "scripts/test-api.mjs",
+      "bytes": 52,
+      "sha256": "7042de035faa6f1bd4f7ec0bb9594e83ed12a02c2042da0d7fd359bc53e0967b"
+    },
+    {
+      "path": "scripts/test-runtime.mjs",
+      "bytes": 3289,
+      "sha256": "0624294bf2dd198de654abffc8a8d1002f8fbc1e698a4adb5c0d7f9490fd52fb"
+    },
+    {
+      "path": "scripts/verify-backup.mjs",
+      "bytes": 1656,
+      "sha256": "ff54fe65802ab104fa33dcc15144fb9923a355d0dfdcbbe68439d084a5ca5f43"
+    },
+    {
+      "path": "shared/catalog.json",
+      "bytes": 5016,
+      "sha256": "7fa09ae103ca6634732ac5f59907c9c61ea77f0cf49826b77c5ad342848e0c83"
+    },
+    {
+      "path": "shared/library.json",
+      "bytes": 10697,
+      "sha256": "cbe4cba02253f72631b7e2e8f4830d1473b288bd62d2894629a92f26834a8ef7"
+    },
+    {
+      "path": "tests/capacity/journey.js",
+      "bytes": 3067,
+      "sha256": "dd16649b8b2594badcd5b2d173e0b183c6e6ec6b25c6caabb80408d94720590d"
+    },
+    {
+      "path": "tests/e2e/chaka.spec.js",
+      "bytes": 8881,
+      "sha256": "ac7f8d0e90c17135f02cf1af1444eb410546723609ebd1caa7afc420e5b28813"
+    },
+    {
+      "path": "tests/e2e/professional.spec.js",
+      "bytes": 2566,
+      "sha256": "cbab4b924e1102538b9a8601b852bc07e96e8a661ac5b97cebc6e7fd0a858c6f"
+    }
+  ]
+}

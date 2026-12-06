@@ -1,0 +1,23 @@
+{
+  "name": "chaka-integral",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:capacity": "node scripts/capacity.mjs",
+    "capacity:stop": "node scripts/capacity.mjs --stop",
+    "build": "npm --prefix frontend run build && node scripts/build-backend.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "node --test frontend/src/domain.test.js && node scripts/test-api.mjs",
+    "test:e2e": "playwright test",
+    "setup:production": "node scripts/setup-production.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "backup": "node scripts/backup.mjs",
+    "backup:verify": "node scripts/verify-backup.mjs",
+    "check:deployment": "node scripts/check-deployment.mjs",
+    "test:runtime": "node scripts/test-runtime.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

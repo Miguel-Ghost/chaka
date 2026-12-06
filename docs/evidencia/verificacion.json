@@ -1,0 +1,153 @@
+{
+  "version": "3.0.0",
+  "date": "2026-12-06",
+  "timezone": "America/Lima",
+  "automatedTests": {
+    "frontend": 7,
+    "backend": 23,
+    "browser": 4,
+    "failures": 0,
+    "backendSuites": [
+      {
+        "suite": "pe.chaka.LocalInboxTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "suite": "pe.chaka.MailOutboxTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "suite": "pe.chaka.ProductionFlowTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "suite": "pe.chaka.ProductionSettingsTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "suite": "pe.chaka.SharedRateLimitTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0
+      },
+      {
+        "suite": "pe.chaka.WebhookSignatureTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "verified": [
+    "HTTP con H2 y PostgreSQL, incluido PostgreSQL 17.12 y rol sin superusuario",
+    "Escritorio 1440x1000 y móvil emulado 390x844 con Chrome",
+    "Recarga offline, dos pestañas offline y sincronización sin pérdidas",
+    "Registro, correo local, revisión humana, voz de prueba y recuperación",
+    "JAR final conserva sesión y avance después de reiniciar",
+    "Docker Java 17: compilación y 23 pruebas aprobadas",
+    "Perfil prod: cookie segura, buzón local ausente y métricas protegidas",
+    "Sesión, avance y archivo privado tras recrear contenedor",
+    "Copia restaurada en base temporal: 1 cuenta, 1 espacio y 1 adjunto",
+    "Generación de secretos distintos y protección contra sobrescritura",
+    "Modo local en Chrome: registro, acceso al buzón y verificación de correo",
+    "Caddy validate: configuración válida, sin solicitar certificado público",
+    "npm audit raíz y frontend: 0 vulnerabilidades conocidas",
+    "10000 cuentas y pico de 1000 usuarios virtuales de API: 70992 peticiones, cero errores, p95 187 ms",
+    "Sesión, CSRF, límites e idempotencia entre instancias; continuidad y recuperación de Redis",
+    "Primer arranque simultáneo de ambas instancias sin reinicios ni duplicar administrador"
+  ],
+  "notVerifiedWithLiveProviders": [
+    "SMTP real",
+    "Mercado Pago real",
+    "OpenAI facturado"
+  ],
+  "deploymentPending": [
+    "Hosting y dominio",
+    "DNS y certificado público",
+    "SMTP y aceptación final",
+    "Credenciales si se habilitan pagos o IA"
+  ],
+  "limits": [
+    "No acredita 10000 usuarios simultáneos ni carga sostenida en hosting real",
+    "Sin instalación en teléfono físico",
+    "GitHub Actions preparado sin ejecución remota"
+  ],
+  "capacity": {
+    "date": "2026-12-06T19:47:39.663Z",
+    "registeredAccounts": 10000,
+    "peakVirtualUsers": 1000,
+    "authenticatedSessionsSeeded": 1000,
+    "instances": 2,
+    "database": "PostgreSQL 17.12",
+    "transport": "HTTP loopback de ensayo, perfil prod en Java",
+    "thresholdsPassed": true,
+    "requests": {
+      "rate": 607.7501645564705,
+      "count": 70992
+    },
+    "latencyMs": {
+      "avg": 50.92427079803413,
+      "min": 6.637976,
+      "med": 25.815291000000002,
+      "max": 1132.674738,
+      "p(90)": 120.17246270000003,
+      "p(95)": 187.02750024999986,
+      "thresholds": {
+        "p(95)<1000": false
+      }
+    },
+    "failures": {
+      "passes": 0,
+      "fails": 70992,
+      "thresholds": {
+        "rate==0": false
+      },
+      "value": 0
+    },
+    "checks": {
+      "fails": 0,
+      "passes": 69992,
+      "thresholds": {
+        "rate==1": false
+      },
+      "value": 1
+    },
+    "errorCodes": {},
+    "verified": [
+      "sesión y CSRF entre dos instancias",
+      "sin duplicar acciones entre instancias",
+      "búsqueda y permisos con 10000 cuentas",
+      "límites Redis compartidos",
+      "continuidad al detener una instancia",
+      "503 sin omitir límites al detener Redis y recuperación posterior"
+    ],
+    "excluded": [
+      "inicio de sesión masivo y hashes de contraseña",
+      "pagos, correo y OpenAI reales",
+      "TLS público y redes de usuarios reales",
+      "10000 usuarios simultáneos",
+      "alta disponibilidad de base, Redis y servidor físico"
+    ]
+  },
+  "production": {
+    "version": "3.0.0",
+    "bootstrapConcurrent": true,
+    "restartsAtFirstBoot": {
+      "app": 0,
+      "app2": 0
+    },
+    "secureCookie": true,
+    "sessionAcrossInstances": true,
+    "privateFileAcrossInstances": true,
+    "sessionAndProgressAfterRestart": true,
+    "backupRestoreWithAttachment": true
+  }
+}

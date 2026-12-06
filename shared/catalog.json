@@ -1,0 +1,110 @@
+{
+  "route": {
+    "id": "diseno",
+    "title": "Diseño para negocios locales",
+    "subtitle": "Crea una primera pieza de marca para un negocio de tu barrio.",
+    "duration": "7 días",
+    "deliverable": "Una propuesta visual con nombre, símbolo, colores y una publicación.",
+    "business": "Café de la esquina"
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Aprende a mirar una marca",
+      "concept": "Observación visual",
+      "description": "Antes de dibujar, descubre qué hace reconocible a un negocio.",
+      "steps": [
+        "Busca tres marcas de negocios cercanos. Mira su forma, sus letras y sus colores.",
+        "Anota un elemento que puedas reconocer incluso sin leer el nombre.",
+        "Elige el negocio para el que crearás tu primera propuesta."
+      ],
+      "seed": "Mira una marca y escribe qué te ayudó a reconocerla.",
+      "tip": "Una buena observación vale más que empezar con una herramienta complicada.",
+      "reflection": "¿Qué quieres que las personas recuerden de tu negocio?"
+    },
+    {
+      "day": 2,
+      "title": "Conoce a quién le hablas",
+      "concept": "Cliente y propósito",
+      "description": "La marca tiene que servir a alguien. Piensa en una persona concreta.",
+      "steps": [
+        "Describe a una persona que compraría en el negocio.",
+        "Escribe qué necesita y qué le gustaría sentir al entrar.",
+        "Resume la promesa del negocio en una frase sencilla."
+      ],
+      "seed": "Completa: este negocio ayuda a ___ a ___.",
+      "tip": "Puedes preguntar al dueño o usar un caso de práctica. No inventes que existe un encargo pagado.",
+      "reflection": "¿Qué debería transmitir tu propuesta: cercanía, rapidez, calma u otra idea?"
+    },
+    {
+      "day": 3,
+      "title": "Boceta una idea sencilla",
+      "concept": "Forma y símbolo",
+      "description": "Prueba formas grandes antes de afinar los detalles.",
+      "steps": [
+        "Dibuja tres ideas rápidas en papel o en el taller.",
+        "Escoge la que se reconoce con menos elementos.",
+        "Comprueba si se entiende en tamaño pequeño."
+      ],
+      "seed": "Haz un boceto con una sola forma principal.",
+      "tip": "El taller es un punto de partida. Puedes enviar un boceto hecho a mano.",
+      "reflection": "¿Qué elemento podrías quitar sin perder la idea?"
+    },
+    {
+      "day": 4,
+      "title": "Elige colores que se lean",
+      "concept": "Color y contraste",
+      "description": "Usa pocos colores y comprueba que el texto se distinga.",
+      "steps": [
+        "Elige una paleta de dos colores en el taller.",
+        "Observa el texto sobre el fondo claro y el oscuro.",
+        "Evita usar solo el color para comunicar algo importante."
+      ],
+      "seed": "Elige un fondo y un color de texto que se distingan bien.",
+      "tip": "La legibilidad importa más que seguir una moda.",
+      "reflection": "¿Tu propuesta se puede leer con el brillo bajo?"
+    },
+    {
+      "day": 5,
+      "title": "Ordena las palabras",
+      "concept": "Jerarquía y tipografía",
+      "description": "Ayuda al lector a encontrar primero lo más importante.",
+      "steps": [
+        "Escribe el nombre del negocio de forma breve.",
+        "Añade una frase de apoyo con un tamaño menor.",
+        "Comprueba que el símbolo y el nombre no compitan."
+      ],
+      "seed": "Distingue el nombre de la frase de apoyo con dos tamaños.",
+      "tip": "Dos tamaños bien elegidos pueden ordenar una pieza completa.",
+      "reflection": "¿Qué lee primero alguien que mira tu diseño durante dos segundos?"
+    },
+    {
+      "day": 6,
+      "title": "Prepara una publicación",
+      "concept": "Composición visual",
+      "description": "Lleva tu idea a una pieza que puedas mostrar y explicar.",
+      "steps": [
+        "Abre el taller y adapta la propuesta al formato cuadrado.",
+        "Deja espacio alrededor del nombre y el símbolo.",
+        "Descarga tu pieza y pide una opinión concreta sobre su lectura."
+      ],
+      "seed": "Guarda una primera versión de tu publicación.",
+      "tip": "Pide una observación útil: ¿se entiende el nombre?, ¿se distingue el texto?",
+      "reflection": "¿Qué cambio haría que la pieza se entendiera mejor?"
+    },
+    {
+      "day": 7,
+      "title": "Muestra tu trabajo y decide",
+      "concept": "Evaluación y siguiente paso",
+      "description": "Reúne lo que hiciste y decide qué quieres explorar después.",
+      "steps": [
+        "Envía tu propuesta en la sección Entregables.",
+        "Autoevalúa su claridad, contraste y relación con el negocio.",
+        "Elige si quieres continuar, profundizar o descartar esta ruta."
+      ],
+      "seed": "Envía una primera versión, aunque todavía tenga cosas por mejorar.",
+      "tip": "Completar el reto reconoce tu práctica. Una revisión humana puede ayudarte a valorar la calidad.",
+      "reflection": "¿Te interesa seguir practicando esta actividad en tu vida real?"
+    }
+  ]
+}
