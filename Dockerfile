@@ -24,7 +24,7 @@ COPY --from=api /health/Healthcheck.class ./health/Healthcheck.class
 ENV CHAKA_HOST=0.0.0.0 PORT=8080
 USER chaka
 EXPOSE 8080
-CMD ["java","-XX:MaxRAMPercentage=70","-jar","/app/chaka-server.jar"]
+CMD ["java","-XX:MaxRAMPercentage=60","-jar","/app/chaka-server.jar"]
 
 FROM runtime AS capacity
 COPY --from=api /work/target/test-classes/pe/chaka/capacity /app/load/pe/chaka/capacity

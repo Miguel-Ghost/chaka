@@ -18,10 +18,12 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
   private final Accounts accounts;
   private final SecurityContextRepository contexts;
+  private final Settings settings;
 
-  public AuthController(Accounts accounts, SecurityContextRepository contexts) {
+  public AuthController(Accounts accounts, SecurityContextRepository contexts, Settings settings) {
     this.accounts = accounts;
     this.contexts = contexts;
+    this.settings = settings;
   }
 
   record Registration(
@@ -60,6 +62,7 @@ public class AuthController {
   @PostMapping("/register")
   public ResponseEntity<?> register(
       @Valid @RequestBody Registration r, HttpServletRequest req, HttpServletResponse res) {
+    realAccountsOnly();
     var account = accounts.register(r.email, r.password, r.name, r.terms);
     signIn(account, req, res);
     return ResponseEntity.status(201).body(account);
@@ -68,12 +71,13 @@ public class AuthController {
   @PostMapping("/login")
   public Accounts.Account login(
       @Valid @RequestBody Credentials r, HttpServletRequest req, HttpServletResponse res) {
+    realAccountsOnly();
     var a = accounts.login(r.email, r.password);
     signIn(a, req, res);
     return a;
   }
 
-  private void signIn(Accounts.Account a, HttpServletRequest req, HttpServletResponse res) {
+  void signIn(Accounts.Account a, HttpServletRequest req, HttpServletResponse res) {
     req.getSession(true);
     req.changeSessionId();
     var context = SecurityContextHolder.createEmptyContext();
@@ -94,6 +98,7 @@ public class AuthController {
 
   @PostMapping("/forgot")
   public Map<String, String> forgot(@Valid @RequestBody EmailInput r) {
+    realAccountsOnly();
     accounts.requestReset(r.email);
     return Map.of(
         "message",
@@ -102,12 +107,14 @@ public class AuthController {
 
   @PostMapping("/verify")
   public Map<String, Boolean> verify(@Valid @RequestBody TokenInput r) {
+    realAccountsOnly();
     accounts.verify(r.token);
     return Map.of("ok", true);
   }
 
   @PostMapping("/reset")
   public Map<String, Boolean> reset(@Valid @RequestBody ResetInput r, HttpServletRequest request) {
+    realAccountsOnly();
     accounts.reset(r.token, r.password);
     clearCurrent(request);
     return Map.of("ok", true);
@@ -115,6 +122,7 @@ public class AuthController {
 
   @PostMapping("/resend")
   public Map<String, String> resend(Authentication a) {
+    realAccountsOnly();
     if (a == null) throw new ApiException(401, "UNAUTHENTICATED", "Inicia sesión para continuar.");
     accounts.resend(a.getName());
     return Map.of(
@@ -126,10 +134,16 @@ public class AuthController {
   @PostMapping("/password")
   public Map<String, Boolean> password(
       Authentication a, @Valid @RequestBody PasswordInput r, HttpServletRequest request) {
+    realAccountsOnly();
     if (a == null) throw new ApiException(401, "UNAUTHENTICATED", "Inicia sesión para continuar.");
     accounts.changePassword(a.getName(), r.currentPassword, r.newPassword);
     clearCurrent(request);
     return Map.of("ok", true);
+  }
+
+  private void realAccountsOnly() {
+    if (settings.demo())
+      throw new ApiException(400, "DEMO_MODE", "Esta demostración utiliza acceso de invitado, sin correo ni contraseña.");
   }
 
   private void clearCurrent(HttpServletRequest request) {

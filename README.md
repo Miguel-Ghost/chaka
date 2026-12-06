@@ -2,6 +2,10 @@
 
 Plataforma de exploración vocacional del Grupo 4, FIIS – UNI. Conserva la identidad visual de Chaka e incorpora cuentas recuperables, permisos individuales, PostgreSQL, Redis, sincronización sin conexión y un despliegue con HTTPS. El reto gratuito de siete días permite explorar diseño para un negocio cercano.
 
+## Demo gratuita en Render
+
+El archivo `render.yaml` despliega la web, API Java y PWA en un único servicio **Free**, con acceso de invitado sin correo ni pagos. Consulta [las instrucciones y límites de la demostración](docs/RENDER.md). Los datos son temporales y pueden borrarse al reiniciarse el servicio.
+
 ## Abrir la versión incluida
 
 Extrae todo el ZIP. En Windows abre **iniciar-chaka.cmd** y visita **http://127.0.0.1:8080**. Requiere Java 17–25. El JAR incluye React y sus dependencias; para abrirlo no necesitas Node, Maven ni una base externa. Mantén abierta la ventana; Ctrl+C detiene el servidor.

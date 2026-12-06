@@ -44,6 +44,8 @@ public class AppController {
     return Map.of(
         "version",
         "3.0.0",
+        "demo",
+        settings.demo(),
         "billingEnabled",
         settings.get("billing-mode").equals("mercadopago"),
         "aiEnabled",

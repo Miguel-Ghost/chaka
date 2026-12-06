@@ -81,6 +81,22 @@ public class Accounts {
         });
   }
 
+  public synchronized Account createDemo(String name) {
+    if (!settings.demo()) throw new ApiException(404, "NOT_FOUND", "Ruta no disponible.");
+    String alias = name == null || name.isBlank() ? "Invitado" : name.strip();
+    if (alias.length() > 50) throw ApiException.bad("Usa un alias de hasta 50 caracteres.");
+    return transactions.execute(status -> {
+      if (db.queryForObject("SELECT COUNT(*) FROM accounts", Integer.class) >= 100)
+        throw new ApiException(503, "DEMO_FULL", "La demo alcanzó su capacidad temporal. Vuelve después del próximo reinicio.");
+      String id = UUID.randomUUID().toString();
+      db.update("INSERT INTO accounts(id,email,password_hash,display_name,role,verified,created_at,terms_version) VALUES(?,?,?,?,?,TRUE,?,?)",
+          id, id + "@demo.chaka.invalid", encoder.encode(UUID.randomUUID().toString()), alias, "STUDENT", now(), "demo");
+      workspaces.create(id, alias);
+      audit(id, "DEMO_GUEST_CREATED", id);
+      return find(id);
+    });
+  }
+
   public Account find(String id) {
     return db
         .query(

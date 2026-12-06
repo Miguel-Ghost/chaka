@@ -22,12 +22,23 @@ public class Settings {
     return Arrays.asList(env.getActiveProfiles()).contains("prod");
   }
 
+  public boolean demo() {
+    return Arrays.asList(env.getActiveProfiles()).contains("demo");
+  }
+
   public String origin() {
     return get("origin").replaceAll("/+$", "");
   }
 
   @PostConstruct
   void validate() {
+    require(!(demo() && production()), "Los perfiles demo y prod son incompatibles.");
+    if (demo()) {
+      require(get("mail-mode").equals("disabled"), "La demo no envía correo.");
+      require(get("billing-mode").equals("disabled"), "La demo no permite cobros.");
+      require(get("ai-mode").equals("guided"), "La demo usa práctica guiada.");
+      require(get("bootstrap-email").isBlank(), "La demo no crea administradores públicos.");
+    }
     URI origin = URI.create(origin());
     if (origin.getHost() == null
         || origin.getUserInfo() != null

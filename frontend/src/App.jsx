@@ -13,6 +13,7 @@ import {
 } from "./AccountPages";
 import { ContinuityPlans, Laboratory, PaymentReturn } from "./ContinuityPages";
 import { ProfessionalLanding, WorkspaceOverview } from "./Professional";
+import { DemoEntry, DemoSettings, DemoReviewButton } from "./DemoPages";
 import { catalog, planFor, nextDay, palettes, designSvg } from "./domain";
 const paths = {
   home: "M3 10L12 3l9 7v10H5V10m4 10v-7h6v7",
@@ -1259,7 +1260,7 @@ async function toBase64(file) {
   });
 }
 function Submissions() {
-  const { state, commit, tell, online, pending, sync, syncing, fileUrl } =
+  const { state, commit, tell, online, pending, sync, syncing, fileUrl, config } =
     useChaka();
   const [file, setFile] = useState(null),
     [busy, setBusy] = useState(false),
@@ -1337,8 +1338,7 @@ function Submissions() {
             {busy ? "Guardando tu trabajo…" : "Guardar y enviar mi propuesta"}
           </Button>
           <p className="form-hint">
-            La revisión humana queda pendiente hasta que un curador revise tu
-            archivo. No se genera una calificación automática.
+            {config.demo ? "En esta demo puedes abrir una devolución de ejemplo. No hay revisión humana ni calificación del archivo." : "La revisión humana queda pendiente hasta que un curador revise tu archivo. No se genera una calificación automática."}
           </p>
         </section>
         <section className="submission-list">
@@ -1371,7 +1371,7 @@ function Submissions() {
                       {Math.ceil(s.size / 1024)} KB ·{" "}
                       {s.pending
                         ? "Guardado en este dispositivo"
-                        : "Enviado al equipo"}
+                        : config.demo ? "Enviado a tu demo" : "Enviado al equipo"}
                     </small>
                   </div>
                   <button
@@ -1406,7 +1406,7 @@ function Submissions() {
                     </p>
                   </div>
                 ) : (
-                  <p className="pending-review">
+                  config.demo ? <DemoReviewButton submission={s} /> : <p className="pending-review">
                     <Icon name="clock" size={16} />
                     Revisión humana pendiente
                   </p>
@@ -1662,11 +1662,11 @@ export default function App() {
     );
   let body;
   const publicPages = {
-    empezar: <AuthScreen mode="register" key="register" />,
-    ingresar: <AuthScreen mode="login" key="login" />,
-    recuperar: <AuthScreen mode="forgot" key="forgot" />,
-    verificar: <VerifyEmail />,
-    restablecer: <ResetPassword />,
+    empezar: config.demo ? <DemoEntry /> : <AuthScreen mode="register" key="register" />,
+    ingresar: config.demo ? <DemoEntry /> : <AuthScreen mode="login" key="login" />,
+    recuperar: config.demo ? <DemoEntry /> : <AuthScreen mode="forgot" key="forgot" />,
+    verificar: config.demo ? <DemoEntry /> : <VerifyEmail />,
+    restablecer: config.demo ? <DemoEntry /> : <ResetPassword />,
     privacidad: <Legal privacy />,
     condiciones: <Legal />,
     planes: !user ? (
@@ -1681,7 +1681,7 @@ export default function App() {
   };
   if (route === "portada") body = <ProfessionalLanding Icon={Icon} />;
   else if (publicPages[route]) body = publicPages[route];
-  else if (!user) body = <AuthScreen mode="login" />;
+  else if (!user) body = config.demo ? <DemoEntry /> : <AuthScreen mode="login" />;
   else if (route === "preferencias") body = <AccountSetup />;
   else {
     const pages = {
@@ -1692,7 +1692,7 @@ export default function App() {
       logros: <Progress />,
       entregables: <Submissions />,
       planes: <ContinuityPlans />,
-      ajustes: <AccountSettings />,
+      ajustes: config.demo ? <DemoSettings /> : <AccountSettings />,
       decision: <Decision />,
       revision: <ReviewQueue />,
       equipo: <AdminTeam />,
@@ -1713,6 +1713,7 @@ export default function App() {
       >
         Saltar al contenido
       </a>
+      {config.demo && <aside className="demo-banner"><strong>DEMOSTRACIÓN GRATUITA</strong>Datos temporales · Usa un alias y archivos de ejemplo · Sin pagos ni correos reales</aside>}
       {body}
       {notice && (
         <div className="toast" role="status">

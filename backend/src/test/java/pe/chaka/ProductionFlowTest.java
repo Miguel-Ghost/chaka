@@ -66,6 +66,11 @@ class ProductionFlowTest {
 
   static final String PASSWORD = "A-private-test-password-2026!";
 
+  @Test
+  void demoAccessIsUnavailableOutsideDemoProfile() throws Exception {
+    assertEquals(404, new Client().call("POST", "/api/auth/demo", Map.of("name", "Invitado")).status);
+  }
+
   @TestConfiguration
   static class Fakes {
     @Bean
