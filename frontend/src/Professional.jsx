@@ -139,9 +139,9 @@ export function ProfessionalLanding({ Icon }) {
                   <small>TU PROYECTO</small>
                   <b>Una primera marca</b>
                 </div>
-                <span className="pro-color" style={{ background: "#174d43" }} />
-                <span className="pro-color" style={{ background: "#d5aa6f" }} />
-                <span className="pro-color" style={{ background: "#f4e8d7" }} />
+                <span className="pro-color" style={{ background: "var(--brand)" }} />
+                <span className="pro-color" style={{ background: "var(--coral)" }} />
+                <span className="pro-color" style={{ background: "var(--fresh)" }} />
               </div>
             </div>
             <div className="pro-studio-caption">

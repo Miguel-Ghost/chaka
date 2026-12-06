@@ -69,13 +69,13 @@ function Bridge({ light = false }) {
     <svg className="bridge" viewBox="0 0 80 50" fill="none" aria-hidden="true">
       <path
         d="M5 34Q40-13 75 34"
-        stroke={light ? "#f7f5ef" : "#16796c"}
+        stroke={light ? "var(--fresh)" : "var(--brand)"}
         strokeWidth="4"
         strokeLinecap="round"
       />
       <path
         d="M5 34v12m17-31v31m18-40v40m18-31v31m17-12v12"
-        stroke="#e9ac48"
+        stroke="var(--coral)"
         strokeWidth="4"
         strokeLinecap="round"
       />
