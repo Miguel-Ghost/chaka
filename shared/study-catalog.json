@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "react",
+      "name": "React",
+      "aliases": [
+        "react",
+        "reactjs"
+      ],
+      "prerequisite": "Conviene conocer HTML y JavaScript. Si empiezas desde cero, dedica las primeras sesiones a esas bases.",
+      "extension": "Añade validación, navegación con teclado y un caso de error a tu ejemplo.",
+      "resources": [
+        {
+          "title": "React · Aprende React",
+          "url": "https://react.dev/learn",
+          "language": "Inglés"
+        },
+        {
+          "title": "MDN · Desarrollo web",
+          "url": "https://developer.mozilla.org/es/docs/Learn_web_development",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "JavaScript para entender React",
+          "learn": "Funciones, objetos, arrays y transformación con map.",
+          "activity": "Crea una lista de tres tareas y transforma sus nombres con una función.",
+          "check": "Explica qué recibe y qué devuelve tu función."
+        },
+        {
+          "title": "Componentes y JSX",
+          "learn": "Divide una interfaz en piezas con una responsabilidad.",
+          "activity": "Construye una tarjeta con título, descripción y botón.",
+          "check": "Puedes reutilizar la tarjeta cambiando sus datos."
+        },
+        {
+          "title": "Props y listas",
+          "learn": "Pasa datos entre componentes y usa claves estables.",
+          "activity": "Muestra tres tarjetas a partir de un array.",
+          "check": "Añadir un elemento al array produce una tarjeta nueva."
+        },
+        {
+          "title": "Estado y eventos",
+          "learn": "Actualiza el estado a partir de una acción del usuario.",
+          "activity": "Haz un contador y un botón para reiniciarlo.",
+          "check": "Explica por qué el estado cambia la pantalla."
+        },
+        {
+          "title": "Formularios y validación",
+          "learn": "Conecta entradas, mensajes de error y envío.",
+          "activity": "Crea un formulario de tarea que rechace títulos vacíos.",
+          "check": "Una entrada inválida muestra un mensaje comprensible."
+        },
+        {
+          "title": "Tu primera aplicación",
+          "learn": "Une componentes, estado y formularios.",
+          "activity": "Construye una lista de tareas con añadir, completar y filtrar.",
+          "check": "Demuestra los tres flujos y explica una mejora pendiente."
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "aliases": [
+        "java",
+        "spring",
+        "spring boot"
+      ],
+      "prerequisite": "Necesitas un JDK y un editor, o un entorno de práctica de Java.",
+      "extension": "Añade un caso límite y una prueba que compruebe el comportamiento esperado.",
+      "resources": [
+        {
+          "title": "Dev.java · Tutoriales oficiales",
+          "url": "https://dev.java/learn/",
+          "language": "Inglés"
+        }
+      ],
+      "units": [
+        {
+          "title": "Variables y decisiones",
+          "learn": "Tipos, operaciones y condiciones.",
+          "activity": "Calcula el total de una compra ficticia y aplica una condición de descuento.",
+          "check": "Explica el tipo de cada dato y prueba dos condiciones."
+        },
+        {
+          "title": "Bucles y métodos",
+          "learn": "Repite operaciones y divide un programa en funciones.",
+          "activity": "Crea un método que calcule la media de varias notas ficticias.",
+          "check": "Prueba una lista normal y decide cómo tratar una lista vacía."
+        },
+        {
+          "title": "Clases y objetos",
+          "learn": "Representa datos y comportamientos relacionados.",
+          "activity": "Modela una tarea con título y estado, y un método para completarla.",
+          "check": "Crea dos tareas independientes y modifica solo una."
+        },
+        {
+          "title": "Colecciones",
+          "learn": "Organiza objetos con listas y mapas.",
+          "activity": "Guarda varias tareas y busca una por su identificador.",
+          "check": "Explica cómo respondes si la tarea no existe."
+        },
+        {
+          "title": "Validación y errores",
+          "learn": "Distingue entradas inválidas de resultados correctos.",
+          "activity": "Rechaza tareas vacías y muestra un mensaje claro.",
+          "check": "Una entrada inválida no detiene todo el programa."
+        },
+        {
+          "title": "Un proyecto pequeño",
+          "learn": "Integra métodos, objetos y colecciones.",
+          "activity": "Construye un gestor de tareas de consola con añadir, listar y completar.",
+          "check": "Demuestra los flujos y registra dos casos de prueba."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "aliases": [
+        "python"
+      ],
+      "prerequisite": "Puedes usar Python instalado o un entorno de práctica. Trabaja con datos de ejemplo.",
+      "extension": "Separa tu solución en funciones y añade pruebas para un caso normal y uno límite.",
+      "resources": [
+        {
+          "title": "Python · Primeros pasos",
+          "url": "https://www.python.org/about/gettingstarted/",
+          "language": "Inglés"
+        },
+        {
+          "title": "Python · Tutorial oficial",
+          "url": "https://docs.python.org/es/3/tutorial/",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Datos y operaciones",
+          "learn": "Variables, números, texto y salida por pantalla.",
+          "activity": "Calcula el tiempo total de tres sesiones de estudio ficticias.",
+          "check": "Cambia los valores y anticipa el resultado antes de ejecutar."
+        },
+        {
+          "title": "Condiciones y bucles",
+          "learn": "Decide y repite instrucciones.",
+          "activity": "Clasifica una lista de tareas ficticias como pendientes o completas.",
+          "check": "Explica cuándo se ejecuta cada rama."
+        },
+        {
+          "title": "Funciones",
+          "learn": "Recibe datos y devuelve un resultado.",
+          "activity": "Escribe una función que convierta minutos en horas y minutos.",
+          "check": "Comprueba tres entradas conocidas."
+        },
+        {
+          "title": "Listas y diccionarios",
+          "learn": "Organiza conjuntos de datos relacionados.",
+          "activity": "Representa cinco libros y filtra los que quieres leer.",
+          "check": "Puedes añadir un libro sin reescribir el filtro."
+        },
+        {
+          "title": "Archivos y errores",
+          "learn": "Lee datos de ejemplo y maneja entradas incompletas.",
+          "activity": "Guarda una lista en JSON y vuelve a cargarla.",
+          "check": "Describe qué ocurre si falta el archivo."
+        },
+        {
+          "title": "Automatiza una tarea",
+          "learn": "Combina lectura, transformación y salida.",
+          "activity": "Crea un resumen de tareas con cantidad total y pendientes.",
+          "check": "Ejecuta el programa con dos conjuntos de datos."
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Desarrollo web",
+      "aliases": [
+        "html",
+        "css",
+        "javascript",
+        "desarrollo web",
+        "pagina web",
+        "paginas web",
+        "programacion",
+        "programar"
+      ],
+      "prerequisite": "Necesitas un navegador y un editor de texto. Comienza con archivos locales.",
+      "extension": "Comprueba teclado, móvil y mensajes de error en tu ejemplo.",
+      "resources": [
+        {
+          "title": "MDN · Aprende desarrollo web",
+          "url": "https://developer.mozilla.org/es/docs/Learn_web_development",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "HTML con significado",
+          "learn": "Estructura contenido con encabezados, listas y enlaces.",
+          "activity": "Crea una página que presente un proyecto ficticio.",
+          "check": "El orden de los encabezados permite entender la página."
+        },
+        {
+          "title": "CSS y jerarquía visual",
+          "learn": "Aplica tipografía, espacio y contraste.",
+          "activity": "Da estilo a la página con dos tamaños de texto y espaciado consistente.",
+          "check": "Lo más importante se distingue sin depender solo del color."
+        },
+        {
+          "title": "Diseño adaptable",
+          "learn": "Usa tamaños flexibles y una distribución adaptable.",
+          "activity": "Convierte una fila de tarjetas en una columna en móvil.",
+          "check": "La página no necesita desplazamiento horizontal."
+        },
+        {
+          "title": "JavaScript básico",
+          "learn": "Trabaja con variables, funciones y arrays.",
+          "activity": "Crea una lista de proyectos a partir de datos.",
+          "check": "Cambiar los datos cambia la lista mostrada."
+        },
+        {
+          "title": "Interacciones y formularios",
+          "learn": "Responde a eventos y valida entradas.",
+          "activity": "Añade un formulario que muestre un mensaje al enviar datos válidos.",
+          "check": "Prueba un envío vacío y otro correcto."
+        },
+        {
+          "title": "Publica una primera pieza",
+          "learn": "Reúne estructura, estilos e interacción.",
+          "activity": "Completa una página de proyecto y escribe cómo probarla.",
+          "check": "Otra persona puede recorrer su flujo principal."
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "name": "Excel",
+      "aliases": [
+        "excel",
+        "hoja de calculo",
+        "hojas de calculo"
+      ],
+      "prerequisite": "Usa una hoja de cálculo disponible y datos ficticios; algunas funciones varían por versión.",
+      "extension": "Comprueba el resultado con un cálculo manual y prueba una fila vacía.",
+      "resources": [
+        {
+          "title": "Microsoft · Ayuda y formación de Excel",
+          "url": "https://support.microsoft.com/es-es/excel/",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Celdas y datos ordenados",
+          "learn": "Distingue textos, números, fechas y encabezados.",
+          "activity": "Crea una tabla con diez ventas ficticias.",
+          "check": "Cada columna contiene un solo tipo de dato."
+        },
+        {
+          "title": "Fórmulas y referencias",
+          "learn": "Relaciona celdas y observa qué cambia al copiar.",
+          "activity": "Calcula cantidad por precio en cada fila.",
+          "check": "Puedes explicar una referencia relativa y una fija."
+        },
+        {
+          "title": "Funciones básicas",
+          "learn": "Resume datos con suma, promedio y conteo.",
+          "activity": "Calcula el total, el promedio y la cantidad de ventas.",
+          "check": "Comprueba un resultado a mano."
+        },
+        {
+          "title": "Condiciones y filtros",
+          "learn": "Aplica una condición y selecciona registros.",
+          "activity": "Clasifica ventas por una meta ficticia y filtra una categoría.",
+          "check": "La condición responde correctamente en sus dos casos."
+        },
+        {
+          "title": "Resúmenes y gráficos",
+          "learn": "Agrupa datos y elige una representación legible.",
+          "activity": "Resume ventas por categoría y crea un gráfico con títulos.",
+          "check": "El gráfico responde una pregunta concreta."
+        },
+        {
+          "title": "Un informe útil",
+          "learn": "Conecta tabla, cálculos y conclusiones.",
+          "activity": "Prepara una hoja de resumen con tres indicadores y una observación.",
+          "check": "Puedes rastrear cada indicador hasta sus datos."
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "Inglés",
+      "aliases": [
+        "ingles",
+        "english",
+        "idioma ingles"
+      ],
+      "prerequisite": "Elige materiales del recurso que coincidan con tu nivel. La ruta no equivale a una certificación de idioma.",
+      "extension": "Amplía tu respuesta, explica una razón y comprueba una expresión nueva con el recurso.",
+      "resources": [
+        {
+          "title": "British Council · Recursos de inglés",
+          "url": "https://learnenglish.britishcouncil.org/free-resources",
+          "language": "Inglés"
+        }
+      ],
+      "units": [
+        {
+          "title": "Presentarte con claridad",
+          "learn": "Saludos, datos básicos y pronunciación.",
+          "activity": "Escribe y di cinco frases sobre un personaje ficticio.",
+          "check": "Puedes presentarlo sin leer todas las frases."
+        },
+        {
+          "title": "Vocabulario de tu día",
+          "learn": "Palabras útiles en contextos cotidianos.",
+          "activity": "Elige diez palabras y úsalas en frases propias.",
+          "check": "Recuerdas el significado a partir de un ejemplo."
+        },
+        {
+          "title": "Contar una rutina",
+          "learn": "Ordena acciones y expresiones de tiempo.",
+          "activity": "Describe una rutina en seis frases.",
+          "check": "Otra persona puede identificar el orden de las acciones."
+        },
+        {
+          "title": "Escuchar y comprender",
+          "learn": "Identifica la idea principal antes de cada detalle.",
+          "activity": "Escucha un audio breve del recurso y anota tres ideas.",
+          "check": "Puedes resumir el mensaje con tus palabras."
+        },
+        {
+          "title": "Preguntar y responder",
+          "learn": "Formula preguntas y comprueba que comprendiste.",
+          "activity": "Escribe tres preguntas sobre un diálogo y respóndelas.",
+          "check": "Cada respuesta corresponde a lo que se preguntó."
+        },
+        {
+          "title": "Usar lo aprendido",
+          "learn": "Combina vocabulario, escucha y expresión.",
+          "activity": "Prepara una presentación breve sobre un tema que te guste.",
+          "check": "Puedes decirla, identificar una dificultad y corregirla."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Diseño gráfico",
+      "aliases": [
+        "diseno",
+        "diseno grafico",
+        "tipografia",
+        "branding"
+      ],
+      "prerequisite": "Puedes practicar con papel o con el taller de Chaka. Empieza con un negocio ficticio.",
+      "extension": "Prueba dos versiones y justifica tu decisión con una comparación visible.",
+      "resources": [
+        {
+          "title": "Chaka · Reto de diseño para un negocio cercano",
+          "url": "/#/reto",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Mensaje y audiencia",
+          "learn": "Relaciona una pieza con quien la verá.",
+          "activity": "Define un negocio ficticio, su público y un mensaje principal.",
+          "check": "Puedes resumir el mensaje en una frase."
+        },
+        {
+          "title": "Jerarquía visual",
+          "learn": "Ordena lo que debe leerse primero.",
+          "activity": "Haz un boceto con título, apoyo y acción.",
+          "check": "Alguien identifica el título antes de leer el resto."
+        },
+        {
+          "title": "Tipografía y legibilidad",
+          "learn": "Combina tamaños y estilos con un criterio.",
+          "activity": "Prueba dos tratamientos del mismo título.",
+          "check": "El texto se entiende también en tamaño pequeño."
+        },
+        {
+          "title": "Color y contraste",
+          "learn": "Asigna funciones a una paleta breve.",
+          "activity": "Prueba una tríada en una pieza y revisa el contraste del texto.",
+          "check": "La información sigue siendo clara sin usar solo el color."
+        },
+        {
+          "title": "Composición y espacio",
+          "learn": "Alinea elementos y crea agrupaciones.",
+          "activity": "Organiza una publicación con márgenes y alineaciones consistentes.",
+          "check": "Puedes explicar qué elementos están relacionados."
+        },
+        {
+          "title": "Una pieza para compartir",
+          "learn": "Integra mensaje, forma y revisión.",
+          "activity": "Exporta una propuesta y pide una observación concreta.",
+          "check": "Presenta un antes y después con un ajuste justificado."
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "Álgebra",
+      "aliases": [
+        "algebra",
+        "matematicas",
+        "matematica",
+        "ecuaciones"
+      ],
+      "prerequisite": "Ten papel para explicar cada paso. Si una base cuesta, repítela antes de seguir.",
+      "extension": "Resuelve una variante del problema y explica por qué el método sigue funcionando.",
+      "resources": [
+        {
+          "title": "Khan Academy · Álgebra",
+          "url": "https://es.khanacademy.org/math/algebra",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Operaciones y fracciones",
+          "learn": "Reconoce equivalencias y orden de operaciones.",
+          "activity": "Resuelve tres operaciones con fracciones mostrando los pasos.",
+          "check": "Puedes comprobar el resultado con una estimación."
+        },
+        {
+          "title": "Expresiones algebraicas",
+          "learn": "Distingue variable, término y expresión.",
+          "activity": "Representa el costo de varias entradas con una expresión.",
+          "check": "Puedes explicar qué representa cada símbolo."
+        },
+        {
+          "title": "Ecuaciones lineales",
+          "learn": "Mantén una igualdad al despejar una variable.",
+          "activity": "Resuelve tres ecuaciones y sustituye cada resultado.",
+          "check": "Ambos lados coinciden al comprobar la solución."
+        },
+        {
+          "title": "Gráficas y relaciones",
+          "learn": "Relaciona una tabla con sus puntos y su pendiente.",
+          "activity": "Representa una relación lineal con cinco pares de valores.",
+          "check": "Explicas cómo cambia una variable respecto de la otra."
+        },
+        {
+          "title": "Problemas con contexto",
+          "learn": "Traduce una situación a datos e incógnitas.",
+          "activity": "Plantea un problema de cantidades ficticias y resuélvelo.",
+          "check": "La solución responde la pregunta y conserva sus unidades."
+        },
+        {
+          "title": "Explicar una solución",
+          "learn": "Conecta representación, cálculo y comprobación.",
+          "activity": "Resuelve un problema nuevo y redacta el razonamiento.",
+          "check": "Otra persona puede seguir y verificar tus pasos."
+        }
+      ]
+    },
+    {
+      "id": "fullstack",
+      "name": "React + Java",
+      "aliases": [
+        "fullstack",
+        "full stack",
+        "react y java",
+        "react java"
+      ],
+      "prerequisite": "Necesitas bases de JavaScript y Java. Usa las rutas individuales si esas bases son nuevas para ti.",
+      "extension": "Añade validación en ambos lados y demuestra un caso de error.",
+      "resources": [
+        {
+          "title": "React · Aprende React",
+          "url": "https://react.dev/learn",
+          "language": "Inglés"
+        },
+        {
+          "title": "Dev.java · Tutoriales de Java",
+          "url": "https://dev.java/learn/",
+          "language": "Inglés"
+        },
+        {
+          "title": "Spring · Guías oficiales",
+          "url": "https://spring.io/guides",
+          "language": "Inglés"
+        }
+      ],
+      "units": [
+        {
+          "title": "Dibuja el flujo de datos",
+          "learn": "Distingue interfaz, API y almacenamiento.",
+          "activity": "Dibuja cómo una tarea pasa del formulario al servidor.",
+          "check": "Puedes explicar qué responsabilidad tiene cada parte."
+        },
+        {
+          "title": "Una interfaz con React",
+          "learn": "Usa componentes, estado y un formulario.",
+          "activity": "Crea una lista de tareas que funcione con datos locales.",
+          "check": "Puedes añadir y completar una tarea desde la interfaz."
+        },
+        {
+          "title": "Una API con Java",
+          "learn": "Comprende solicitudes, respuestas y JSON.",
+          "activity": "Sigue una guía introductoria de Spring y crea un recurso de tareas local.",
+          "check": "Puedes consultar el recurso y explicar su respuesta."
+        },
+        {
+          "title": "Conecta interfaz y API",
+          "learn": "Gestiona carga, respuesta y fallo.",
+          "activity": "Consulta la API desde React y muestra el resultado.",
+          "check": "La interfaz avisa cuando el servidor no responde."
+        },
+        {
+          "title": "Valida el recorrido",
+          "learn": "Comprueba entradas y estados esperados.",
+          "activity": "Prueba crear una tarea válida y rechazar una vacía.",
+          "check": "Puedes mostrar dónde se valida cada entrada."
+        },
+        {
+          "title": "Un prototipo completo",
+          "learn": "Integra el flujo principal y sus pruebas.",
+          "activity": "Demuestra añadir, listar y completar tareas con instrucciones locales.",
+          "check": "Una persona puede reproducir el flujo siguiendo tus pasos."
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "name": "Mi propio tema",
+      "aliases": [],
+      "prerequisite": "Esta es una guía general de estudio. Para un temario específico, añade subtemas y elige materiales adecuados a tu nivel.",
+      "extension": "Compara dos explicaciones y justifica cuál te ayuda a resolver mejor la actividad.",
+      "resources": [
+        {
+          "title": "Cornell · Estrategias de estudio",
+          "url": "https://lsc.cornell.edu/how-to-study/studying-for-and-taking-exams/effective-study-strategies/",
+          "language": "Inglés"
+        }
+      ],
+      "units": [
+        {
+          "title": "Define tus fundamentos",
+          "learn": "Identifica las ideas básicas que se repiten en tu tema.",
+          "activity": "Elige un material introductorio con autor y organiza cinco conceptos.",
+          "check": "Puedes explicar los conceptos con un ejemplo propio."
+        },
+        {
+          "title": "Comprende un ejemplo",
+          "learn": "Relaciona una explicación con sus pasos.",
+          "activity": "Reproduce un ejemplo sencillo y anota por qué se hace cada paso.",
+          "check": "Puedes explicar una decisión del ejemplo sin copiar el texto."
+        },
+        {
+          "title": "Prueba una variación",
+          "learn": "Cambia una condición y observa el resultado.",
+          "activity": "Adapta el ejemplo a una situación pequeña diferente.",
+          "check": "Identificas qué cambió y qué se mantuvo."
+        },
+        {
+          "title": "Recuerda sin mirar",
+          "learn": "Reconstruye ideas antes de consultar tus apuntes.",
+          "activity": "Responde tres preguntas propias y contrasta con la fuente.",
+          "check": "Registras un error y la corrección con tus palabras."
+        },
+        {
+          "title": "Aplica a un problema",
+          "learn": "Elige una tarea pequeña relacionada con tu objetivo.",
+          "activity": "Resuelve una parte de tu tarea usando lo estudiado.",
+          "check": "Tienes una evidencia concreta de lo que pudiste hacer."
+        },
+        {
+          "title": "Explica y elige el siguiente paso",
+          "learn": "Revisa evidencias y dudas que quedan.",
+          "activity": "Prepara una demostración breve y una pregunta para seguir aprendiendo.",
+          "check": "Puedes explicar lo aprendido y un límite de tu conocimiento."
+        }
+      ]
+    }
+  ]
+}

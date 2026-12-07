@@ -9,6 +9,7 @@ backend/target/
 backend/src/main/resources/static/
 backend/src/main/resources/catalog.json
 backend/src/main/resources/library.json
+backend/src/main/resources/study-catalog.json
 data/
 .test-data*/
 backups/

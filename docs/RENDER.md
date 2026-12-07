@@ -8,7 +8,11 @@ También puedes crear un Web Service desde la URL pública del repositorio, sele
 
 ## Qué puedes probar
 
-Entra con un alias opcional, completa tus preferencias, recorre el reto, crea y descarga una pieza del taller, envía un PNG/JPG/PDF de ejemplo de hasta 1 MB y abre una devolución **simulada**, identificada como tal. La conversación usa práctica guiada local. En Ajustes puedes exportar el avance y salir. La PWA permite instalar la web desde un navegador compatible.
+Entra con un alias opcional, completa tus preferencias y abre **Mi ruta**. Escribe qué quieres aprender, tu objetivo, nivel y horario. Chaka organiza sesiones con actividades, recursos y comprobaciones. Puedes guardar hasta cinco rutas, marcar sesiones, escribir notas, descargar el plan y seguir sin conexión; los cambios se sincronizan al recuperar acceso.
+
+Hay temarios de React, Java, Python, desarrollo web, Excel, inglés, diseño, álgebra y React + Java. Para otros temas se ofrece una guía general y subtemas escritos por el usuario. La demo no utiliza IA generativa ni requiere una clave externa. Las rutas no certifican dominio: el avance refleja sesiones que el usuario marca como realizadas. El enlace antiguo `/#/practicar` abre la nueva sección.
+
+También puedes recorrer el reto de diseño, crear y descargar una pieza del taller, enviar un PNG/JPG/PDF de ejemplo de hasta 1 MB y abrir una devolución **simulada**, identificada como tal. En Ajustes puedes exportar el avance y salir. La PWA permite instalar la web desde un navegador compatible.
 
 Los invitados son estudiantes y solo pueden consultar sus propios archivos. Se mantienen sesiones HttpOnly con cookie Secure, CSRF, límites de solicitudes y aislamiento entre cuentas. No se habilitan un buzón público, usuarios administradores, cobros ni envío de correos. El registro con correo y la recuperación de contraseña se rechazan en este perfil. Hay un máximo de 100 espacios temporales por ciclo del servicio para acotar el uso de recursos.
 

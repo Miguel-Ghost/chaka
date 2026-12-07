@@ -229,8 +229,8 @@ export function AccountSetup() {
       title="Hagamos espacio para tu curiosidad."
     >
       <p>
-        Empezamos con diseño para negocios cercanos. Ajusta el ritmo de tu
-        primera semana.
+        Elige un ritmo inicial para tu espacio. Después podrás indicar qué
+        quieres aprender y ajustar los tiempos de cada ruta.
       </p>
       <form
         onSubmit={async (e) => {
@@ -278,7 +278,7 @@ export function AccountSetup() {
           </div>
         </fieldset>
         <button className="button" disabled={busy}>
-          {busy ? "Guardando…" : "Comenzar mi reto"}
+          {busy ? "Guardando…" : "Abrir mi espacio"}
         </button>
       </form>
     </Frame>
@@ -1108,17 +1108,13 @@ export function Legal({ privacy = false }) {
             <p>
               El navegador guarda una copia del avance y los cambios pendientes
               para trabajar sin conexión. La sesión utiliza una cookie
-              protegida. Las grabaciones de práctica permanecen en esa pantalla
-              y se descartan al salir. La práctica escrita no se conserva como
-              historial en el servidor.
+              protegida. Tus preferencias de aprendizaje, las sesiones
+              realizadas y las notas quedan asociadas a tu cuenta.
             </p>
             <p>
-              Si eliges usar la conversación con IA cuando esté habilitada, la
-              frase escrita se enviará al proveedor indicado antes de comenzar.
-              El pago se realiza en la página del proveedor de pagos; Chaka no
-              recibe números de tarjeta. El proveedor de correo recibe la
-              dirección y el mensaje necesario para verificar o recuperar tu
-              cuenta.
+              Tu tema, preferencias y notas de estudio se guardan en tu cuenta
+              para recuperar tus rutas. Los recursos externos se abren cuando
+              eliges visitarlos.
             </p>
             <h2>Conservación y control</h2>
             <p>
@@ -1167,11 +1163,12 @@ export function Legal({ privacy = false }) {
               solicitudes con el proveedor, según las condiciones aplicables; la
               aplicación no ejecuta reembolsos automáticos.
             </p>
-            <h2>Práctica de conversaciones</h2>
+            <h2>Rutas de aprendizaje</h2>
             <p>
-              La práctica representa situaciones generales con respeto. No imita
-              a una persona real, no predice su reacción ni sustituye atención
-              profesional. Puedes detenerla cuando lo necesites.
+              Chaka organiza sesiones a partir de tu tema, nivel y tiempo. Los
+              temarios disponibles incluyen actividades y recursos; los demás
+              temas usan una guía general con subtemas que puedes definir. El
+              avance representa sesiones que tú marcas como realizadas.
             </p>
           </>
         )}

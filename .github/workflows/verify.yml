@@ -38,7 +38,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm audit --prefix frontend --audit-level=high
       - run: npm run build
-      - run: node --test frontend/src/domain.test.js
+      - run: npm --prefix frontend test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run test:runtime

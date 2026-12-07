@@ -4,7 +4,7 @@ test("portada, acceso por teclado y búsqueda administrativa", async ({
 }, info) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Tu futuro merece/ }),
+    page.getByRole("heading", { name: /Tu curiosidad merece/ }),
   ).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
@@ -20,7 +20,7 @@ test("portada, acceso por teclado y búsqueda administrativa", async ({
     .getByRole("link", { name: "Conocer la experiencia", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: /Menos dudas/ }),
+    page.getByRole("heading", { name: /por dónde empiezo/ }),
   ).toBeInViewport();
   await page.locator('a[href="#/planes"]:visible').first().click();
   await expect(

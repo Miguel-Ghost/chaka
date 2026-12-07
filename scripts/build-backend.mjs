@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resources = path.join(root, "backend/src/main/resources");
 await fs.mkdir(resources, { recursive: true });
-for (const name of ["catalog.json", "library.json"]) {
+for (const name of ["catalog.json", "library.json", "study-catalog.json"]) {
   try {
     await fs.copyFile(
       path.join(root, "shared", name),

@@ -447,6 +447,13 @@ p {
   font-size: 0.6rem;
   letter-spacing: 0.18em;
 }
+.pro-learning-sample { padding:28px; background:var(--coral); color:var(--brand-deep); border:1px solid var(--coral-ink); border-radius:8px; }
+.pro-learning-sample > span { display:block; font-size:.7rem; letter-spacing:.12em; font-weight:600; }
+.pro-learning-sample > strong { display:block; font:600 2.5rem var(--serif); margin:6px 0; }
+.pro-learning-sample > p { font-size:.86rem; }
+.pro-learning-sample > div { display:grid; gap:9px; margin:22px 0; }
+.pro-learning-sample > div > span { display:flex; align-items:center; gap:10px; font-size:.82rem; background:#ffffffa6; padding:11px 13px; border-radius:8px; }
+.pro-learning-sample > small { font-size:.75rem; font-weight:600; }
 .pro-design-sample svg {
   width: 130px;
   height: 110px;

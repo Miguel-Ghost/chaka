@@ -11,7 +11,7 @@ WORKDIR /work
 COPY backend/pom.xml ./pom.xml
 RUN mvn -B -ntp dependency:go-offline
 COPY backend/src ./src
-COPY shared/catalog.json shared/library.json ./src/main/resources/
+COPY shared/catalog.json shared/library.json shared/study-catalog.json ./src/main/resources/
 COPY --from=web /work/frontend/dist ./src/main/resources/static
 COPY deploy/Healthcheck.java /health/Healthcheck.java
 RUN mvn -B -ntp verify && javac --release 17 -d /health /health/Healthcheck.java

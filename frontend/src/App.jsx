@@ -14,6 +14,8 @@ import {
 import { ContinuityPlans, Laboratory, PaymentReturn } from "./ContinuityPages";
 import { ProfessionalLanding, WorkspaceOverview } from "./Professional";
 import { DemoEntry, DemoSettings, DemoReviewButton } from "./DemoPages";
+import { StudyPlanner, LearningOverview } from "./StudyPlanner";
+import { activeStudyPlan, studyProgress } from "./study";
 import { catalog, planFor, nextDay, palettes, designSvg } from "./domain";
 const paths = {
   home: "M3 10L12 3l9 7v10H5V10m4 10v-7h6v7",
@@ -217,14 +219,21 @@ function Install({ compact = false }) {
 }
 const nav = [
   ["inicio", "home", "Mi espacio"],
-  ["reto", "book", "Mi reto"],
+  ["aprender", "spark", "Mi ruta"],
+  ["reto", "book", "Reto de diseño"],
   ["taller", "edit", "Taller de diseño"],
-  ["practicar", "mic", "Practicar"],
   ["logros", "award", "Mi progreso"],
 ];
 function Shell({ route, children }) {
   const { state, user, pending, online, syncing, syncError, authExpired } =
     useChaka();
+  const learningPlan = activeStudyPlan(state);
+  const sidebarDone = learningPlan
+    ? learningPlan.completed.length
+    : state.completed.length;
+  const sidebarTotal = learningPlan
+    ? learningPlan.weeks * learningPlan.daysPerWeek
+    : 7;
   const [menu, setMenu] = useState(false);
   useEffect(() => {
     setMenu(false);
@@ -250,7 +259,7 @@ function Shell({ route, children }) {
           <Bridge />
           <b>Chaka</b>
         </a>
-        <p className="sidebar-label">TU PRIMERA PRUEBA</p>
+        <p className="sidebar-label">TU ESPACIO DE APRENDIZAJE</p>
         <nav>
           {nav.map(([key, ic, t]) => (
             <a
@@ -265,10 +274,16 @@ function Shell({ route, children }) {
           ))}
         </nav>
         <div className="sidebar-week">
-          <span>Una semana, a tu ritmo</span>
-          <strong>{state.completed.length} de 7 días</strong>
+          <span>
+            {learningPlan
+              ? "Tu ruta, a tu ritmo"
+              : "Reto de diseño, a tu ritmo"}
+          </span>
+          <strong>
+            {sidebarDone} de {sidebarTotal} {learningPlan ? "sesiones" : "días"}
+          </strong>
           <div className="progress-track">
-            <i style={{ width: (state.completed.length / 7) * 100 + "%" }} />
+            <i style={{ width: (sidebarDone / sidebarTotal) * 100 + "%" }} />
           </div>
           <small>Cada paso cuenta.</small>
         </div>
@@ -336,7 +351,7 @@ function Shell({ route, children }) {
             <Icon name="menu" />
           </button>
           <span className="breadcrumb">
-            Diseño <span>/</span>{" "}
+            Chaka <span>/</span>{" "}
             {nav.find((n) => n[0] === route)?.[2] ||
               {
                 equipo: "Equipo",
@@ -508,6 +523,7 @@ function Dashboard() {
       <Heading eyebrow="MI ESPACIO" title={"Hola, " + state.profile.name + "."}>
         Tu energía marca el ritmo. Tu curiosidad, el rumbo.
       </Heading>
+      <LearningOverview Icon={Icon} />
       <WorkspaceOverview state={state} Icon={Icon} />
       <div className="dashboard-grid">
         <section className="today-card">
@@ -559,7 +575,7 @@ function Dashboard() {
         </section>
         <section className="panel week-panel">
           <p className="eyebrow">PEQUEÑOS PASOS, PROGRESO REAL</p>
-          <h2>Tu primera semana</h2>
+          <h2>Tu semana de diseño</h2>
           <Week interactive />
           <div className="week-count">
             <strong>
@@ -588,13 +604,13 @@ function Dashboard() {
             <p>Prueba colores, un símbolo y el nombre de un negocio.</p>
           </div>
         </a>
-        <a href="#/practicar" className="feature-row">
+        <a href="#/aprender" className="feature-row">
           <span className="feature-icon pale-gold">
-            <Icon name="mic" />
+            <Icon name="spark" />
           </span>
           <div>
-            <h3>Ensaya esa conversación</h3>
-            <p>Practica cómo explicar lo que quieres explorar.</p>
+            <h3>Tu siguiente tema, con un plan</h3>
+            <p>Elige qué aprender y organiza tus sesiones de estudio.</p>
           </div>
         </a>
       </div>
@@ -928,329 +944,6 @@ function Workshop() {
     </>
   );
 }
-function Practice() {
-  const { commit, tell, practice, config, user } = useChaka();
-  const [aiConsent, setAiConsent] = useState(false);
-  const [posture, setPosture] = useState("negociador"),
-    [person, setPerson] = useState("Papá"),
-    [input, setInput] = useState(""),
-    [messages, setMessages] = useState([]),
-    [feedback, setFeedback] = useState(null),
-    [busy, setBusy] = useState(false),
-    [pause, setPause] = useState(false),
-    [recording, setRecording] = useState(false),
-    [seconds, setSeconds] = useState(0),
-    [audio, setAudio] = useState("");
-  const recorder = useRef(),
-    timer = useRef(),
-    stream = useRef(),
-    audioRef = useRef(""),
-    end = useRef();
-  useEffect(() => {
-    end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [messages, busy]);
-  useEffect(
-    () => () => {
-      clearInterval(timer.current);
-      stream.current?.getTracks().forEach((t) => t.stop());
-      if (audioRef.current) URL.revokeObjectURL(audioRef.current);
-      window.speechSynthesis?.cancel();
-    },
-    [],
-  );
-  async function record() {
-    if (recording) {
-      recorder.current?.stop();
-      return;
-    }
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      tell(
-        "La grabación no está disponible aquí. Puedes practicar por escrito.",
-      );
-      return;
-    }
-    try {
-      stream.current = await navigator.mediaDevices.getUserMedia({
-        audio: true,
-      });
-      const chunks = [];
-      const r = new MediaRecorder(stream.current);
-      recorder.current = r;
-      r.ondataavailable = (e) => chunks.push(e.data);
-      r.onstop = () => {
-        clearInterval(timer.current);
-        stream.current.getTracks().forEach((t) => t.stop());
-        setRecording(false);
-        if (audioRef.current) URL.revokeObjectURL(audioRef.current);
-        const url = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }));
-        audioRef.current = url;
-        setAudio(url);
-      };
-      r.start();
-      setRecording(true);
-      setSeconds(0);
-      let n = 0;
-      timer.current = setInterval(() => {
-        n++;
-        setSeconds(n);
-        if (n >= 30 && r.state === "recording") r.stop();
-      }, 1000);
-    } catch {
-      tell(
-        "No pudimos acceder al micrófono. Revisa el permiso o usa la práctica escrita.",
-      );
-    }
-  }
-  async function send() {
-    if (input.trim().length < 5 || busy) return;
-    const t = input.trim();
-    setInput("");
-    setMessages((m) => [...m, { role: "user", text: t }]);
-    setBusy(true);
-    try {
-      const r = await practice(t, posture, aiConsent);
-      if (r.pause) {
-        setPause(true);
-        return;
-      }
-      setMessages((m) => [...m, { role: "guide", text: r.reply }]);
-      setFeedback(r);
-      await commit("practice");
-    } catch (e) {
-      tell(e.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  return (
-    <>
-      <Heading
-        eyebrow="PRÁCTICA DE CONVERSACIONES"
-        title="Ensaya aquí. Equivocarte no cuesta nada."
-      >
-        Un personaje ficticio para ensayar. Puedes usar la práctica guiada o la
-        IA cuando esté disponible. Tú decides cuándo parar.
-      </Heading>
-      <div className="practice-grid">
-        <aside className="panel practice-config">
-          <h3>¿Con quién quieres ensayar?</h3>
-          <div className="segmented persons">
-            {["Papá", "Mamá", "Otra persona"].map((v) => (
-              <button
-                key={v}
-                aria-pressed={person === v}
-                onClick={() => setPerson(v)}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-          <fieldset>
-            <legend>Su forma de responder</legend>
-            {[
-              ["apoyador", "Con apertura", "Escucha y acompaña."],
-              ["negociador", "Con preguntas", "Pide un plan y un plazo."],
-              ["resistente", "Con dudas", "Cuestiona la decisión con respeto."],
-            ].map(([v, t, d]) => (
-              <button
-                key={v}
-                className={"posture " + (posture === v ? "selected" : "")}
-                aria-pressed={posture === v}
-                onClick={() => setPosture(v)}
-              >
-                <strong>{t}</strong>
-                <small>{d}</small>
-              </button>
-            ))}
-          </fieldset>
-          <div className="privacy-note">
-            <Icon name="shield" />
-            <span>
-              Tu grabación se queda en esta pantalla y se descarta al salir. No
-              imitamos a una persona real.
-            </span>
-          </div>
-          <button
-            className="safe-exit"
-            onClick={() => {
-              if (recording) recorder.current.stop();
-              setPause(true);
-            }}
-          >
-            <Icon name="pause" size={18} />
-            Necesito una pausa
-          </button>
-        </aside>
-        <section className="panel practice-room">
-          {config.aiEnabled && (
-            <div className="ai-choice">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={aiConsent}
-                  disabled={!user.verified}
-                  onChange={(e) => setAiConsent(e.target.checked)}
-                />
-                <span>
-                  Usar conversación con IA de OpenAI. Acepto enviar la frase que
-                  escriba para generar una respuesta de práctica.
-                  <small>
-                    Opcional. Hasta seis respuestas al día. No se envía el
-                    audio.{" "}
-                    {!user.verified && "Verifica tu correo para habilitarla."}
-                  </small>
-                </span>
-              </label>
-            </div>
-          )}
-          <div className="room-header">
-            <span className="character-avatar">{person.slice(0, 1)}</span>
-            <div>
-              <strong>{person}, personaje de práctica</strong>
-              <small>Escenario: explicar una exploración vocacional</small>
-            </div>
-          </div>
-          <div className="chat-log" aria-live="polite">
-            <div className="chat-bubble guide">
-              Puedes empezar diciendo qué quieres probar y por qué te interesa.
-              No necesitas anunciar una decisión definitiva.
-            </div>
-            {messages.map((m, j) => (
-              <div key={j} className={"chat-bubble " + m.role}>
-                {m.text}
-                {m.role === "guide" && "speechSynthesis" in window && (
-                  <button
-                    className="listen"
-                    onClick={() => {
-                      speechSynthesis.cancel();
-                      const u = new SpeechSynthesisUtterance(m.text);
-                      u.lang = "es-PE";
-                      speechSynthesis.speak(u);
-                    }}
-                  >
-                    <Icon name="play" size={15} />
-                    Escuchar
-                  </button>
-                )}
-              </div>
-            ))}
-            {busy && (
-              <p className="typing">Preparando una respuesta de práctica…</p>
-            )}
-            <span ref={end} />
-          </div>
-          {feedback?.fallback && (
-            <p className="fallback-note" role="status">
-              La IA no respondió. Esta devolución usa la práctica guiada.
-            </p>
-          )}
-          {feedback?.offline && (
-            <p className="fallback-note">
-              Sin conexión: esta devolución usa la práctica guiada local.
-            </p>
-          )}
-          {feedback && !feedback.guided && (
-            <p className="form-hint">
-              Respuesta generada con IA; puede contener errores.
-            </p>
-          )}
-          {feedback && (
-            <div className="feedback">
-              <div>
-                <Icon name="leaf" size={18} />
-                <span>
-                  <strong>Una fortaleza</strong>
-                  {feedback.strength}
-                </span>
-              </div>
-              <div>
-                <Icon name="spark" size={18} />
-                <span>
-                  <strong>Un ajuste para probar</strong>
-                  {feedback.improvement}
-                </span>
-              </div>
-            </div>
-          )}
-          <div className="voice-practice">
-            <button
-              className={"record-button " + (recording ? "recording" : "")}
-              onClick={record}
-              aria-label={
-                recording ? "Detener grabación" : "Grabar ensayo de voz"
-              }
-            >
-              <Icon name={recording ? "pause" : "mic"} size={23} />
-            </button>
-            <div>
-              <strong>
-                {recording
-                  ? `Grabando ${seconds} de 30 s`
-                  : "Prueba decirlo en voz alta"}
-              </strong>
-              <small>
-                Graba y escúchate. No se transcribe ni se envía el audio.
-              </small>
-              {audio && <audio controls src={audio} />}
-            </div>
-          </div>
-          <form
-            className="chat-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              send();
-            }}
-          >
-            <label className="sr-only" htmlFor="message">
-              Tu frase para practicar
-            </label>
-            <textarea
-              id="message"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              maxLength={1500}
-              placeholder="Escribe una frase para recibir una respuesta de práctica…"
-              rows={2}
-            />
-            <button
-              aria-label="Enviar frase"
-              className="button"
-              disabled={busy || input.trim().length < 5}
-              type="submit"
-            >
-              Practicar
-            </button>
-          </form>
-          <p className="form-hint">
-            La práctica guiada no es terapia ni predice cómo reaccionará tu
-            familia.
-          </p>
-        </section>
-      </div>
-      {pause && (
-        <Modal title="Podemos dejarlo aquí." onClose={() => setPause(false)}>
-          <span className="calm-leaf">
-            <Icon name="leaf" size={40} />
-          </span>
-          <p>
-            No tienes que resolver esta conversación ahora. Haz una pausa,
-            cambia de actividad o busca compañía.
-          </p>
-          <p>
-            Si necesitas apoyo, habla con una persona de confianza o con
-            bienestar de tu universidad.
-          </p>
-          <div className="modal-actions">
-            <Button onClick={() => go("inicio")}>Volver a mi espacio</Button>
-            <Button secondary onClick={() => setPause(false)}>
-              Continuar con calma
-            </Button>
-          </div>
-        </Modal>
-      )}
-    </>
-  );
-}
 async function toBase64(file) {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -1260,8 +953,17 @@ async function toBase64(file) {
   });
 }
 function Submissions() {
-  const { state, commit, tell, online, pending, sync, syncing, fileUrl, config } =
-    useChaka();
+  const {
+    state,
+    commit,
+    tell,
+    online,
+    pending,
+    sync,
+    syncing,
+    fileUrl,
+    config,
+  } = useChaka();
   const [file, setFile] = useState(null),
     [busy, setBusy] = useState(false),
     [deleteModal, setDeleteModal] = useState(false);
@@ -1338,7 +1040,9 @@ function Submissions() {
             {busy ? "Guardando tu trabajo…" : "Guardar y enviar mi propuesta"}
           </Button>
           <p className="form-hint">
-            {config.demo ? "En esta demo puedes abrir una devolución de ejemplo. No hay revisión humana ni calificación del archivo." : "La revisión humana queda pendiente hasta que un curador revise tu archivo. No se genera una calificación automática."}
+            {config.demo
+              ? "En esta demo puedes abrir una devolución de ejemplo. No hay revisión humana ni calificación del archivo."
+              : "La revisión humana queda pendiente hasta que un curador revise tu archivo. No se genera una calificación automática."}
           </p>
         </section>
         <section className="submission-list">
@@ -1371,7 +1075,9 @@ function Submissions() {
                       {Math.ceil(s.size / 1024)} KB ·{" "}
                       {s.pending
                         ? "Guardado en este dispositivo"
-                        : config.demo ? "Enviado a tu demo" : "Enviado al equipo"}
+                        : config.demo
+                          ? "Enviado a tu demo"
+                          : "Enviado al equipo"}
                     </small>
                   </div>
                   <button
@@ -1405,8 +1111,10 @@ function Submissions() {
                       {s.review.improvement}
                     </p>
                   </div>
+                ) : config.demo ? (
+                  <DemoReviewButton submission={s} />
                 ) : (
-                  config.demo ? <DemoReviewButton submission={s} /> : <p className="pending-review">
+                  <p className="pending-review">
                     <Icon name="clock" size={16} />
                     Revisión humana pendiente
                   </p>
@@ -1457,9 +1165,8 @@ function Progress() {
                 : "Tu primer concepto aparecerá cuando completes la tarea del día."}
             </p>
             <span className="pill">
-              <Icon name="mic" size={16} />
-              {state.practiceCount} ensayo{state.practiceCount === 1 ? "" : "s"}{" "}
-              de conversación
+              <Icon name="book" size={16} />
+              {studyProgress(state)} sesiones de estudio realizadas
             </span>
           </div>
         </section>
@@ -1642,14 +1349,17 @@ function Decision() {
 }
 export default function App() {
   const routeFull = useRoute(),
-    route = routeFull.split("?")[0];
+    route =
+      routeFull.split("?")[0] === "practicar"
+        ? "aprender"
+        : routeFull.split("?")[0];
   const { state, user, ready, notice, tell, config } = useChaka();
   useEffect(() => {
     document.title =
       (route === "portada"
         ? "Prueba tu rumbo"
-        : route === "practicar"
-          ? "Practica con calma"
+        : route === "aprender"
+          ? "Tu ruta de aprendizaje"
           : "Tu primera prueba") + " · Chaka";
   }, [route]);
   if (!ready)
@@ -1662,9 +1372,21 @@ export default function App() {
     );
   let body;
   const publicPages = {
-    empezar: config.demo ? <DemoEntry /> : <AuthScreen mode="register" key="register" />,
-    ingresar: config.demo ? <DemoEntry /> : <AuthScreen mode="login" key="login" />,
-    recuperar: config.demo ? <DemoEntry /> : <AuthScreen mode="forgot" key="forgot" />,
+    empezar: config.demo ? (
+      <DemoEntry />
+    ) : (
+      <AuthScreen mode="register" key="register" />
+    ),
+    ingresar: config.demo ? (
+      <DemoEntry />
+    ) : (
+      <AuthScreen mode="login" key="login" />
+    ),
+    recuperar: config.demo ? (
+      <DemoEntry />
+    ) : (
+      <AuthScreen mode="forgot" key="forgot" />
+    ),
     verificar: config.demo ? <DemoEntry /> : <VerifyEmail />,
     restablecer: config.demo ? <DemoEntry /> : <ResetPassword />,
     privacidad: <Legal privacy />,
@@ -1681,14 +1403,15 @@ export default function App() {
   };
   if (route === "portada") body = <ProfessionalLanding Icon={Icon} />;
   else if (publicPages[route]) body = publicPages[route];
-  else if (!user) body = config.demo ? <DemoEntry /> : <AuthScreen mode="login" />;
+  else if (!user)
+    body = config.demo ? <DemoEntry /> : <AuthScreen mode="login" />;
   else if (route === "preferencias") body = <AccountSetup />;
   else {
     const pages = {
       inicio: <Dashboard />,
       reto: <DayPage key={routeFull} />,
       taller: <Workshop />,
-      practicar: <Practice />,
+      aprender: <StudyPlanner Icon={Icon} />,
       logros: <Progress />,
       entregables: <Submissions />,
       planes: <ContinuityPlans />,
@@ -1713,7 +1436,12 @@ export default function App() {
       >
         Saltar al contenido
       </a>
-      {config.demo && <aside className="demo-banner"><strong>DEMOSTRACIÓN GRATUITA</strong>Datos temporales · Usa un alias y archivos de ejemplo · Sin pagos ni correos reales</aside>}
+      {config.demo && (
+        <aside className="demo-banner">
+          <strong>DEMOSTRACIÓN GRATUITA</strong>Datos temporales · Usa un alias
+          y archivos de ejemplo · Sin pagos ni correos reales
+        </aside>
+      )}
       {body}
       {notice && (
         <div className="toast" role="status">

@@ -12,10 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class WorkspaceService {
   private final JdbcTemplate db;
   private final ObjectMapper json;
+  private final LearningPlans learning;
 
-  public WorkspaceService(JdbcTemplate db, ObjectMapper json) {
+  public WorkspaceService(JdbcTemplate db, ObjectMapper json, LearningPlans learning) {
     this.db = db;
     this.json = json;
+    this.learning = learning;
   }
 
   public void create(String id, String name) {
@@ -219,6 +221,7 @@ public class WorkspaceService {
             .put("symbol", choice(p, "symbol", List.of("coffee", "leaf", "sun"), "coffee"));
       }
       case "practice" -> s.put("practiceCount", s.path("practiceCount").asInt() + 1);
+      case "studyCreate", "studySession", "studySelect" -> learning.apply(s, type, p);
       case "submission" -> upload(id, p);
       case "decision" -> {
         if (s.withArray("/completed").size() < 7)

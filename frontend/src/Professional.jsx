@@ -1,13 +1,14 @@
 import React from "react";
 import { useChaka } from "./store";
+import { studyProgress } from "./study";
 const routes = [
-  ["Observa una marca", "Descubre a quién le habla."],
-  ["Encuentra su propósito", "Define una idea que importe."],
-  ["Crea un símbolo", "Dale forma a tu propuesta."],
-  ["Elige tus colores", "Prueba contraste y legibilidad."],
-  ["Ordena el mensaje", "Haz que lo importante se vea."],
-  ["Prepara una publicación", "Reúne lo que aprendiste."],
-  ["Evalúa tu experiencia", "Elige cómo quieres continuar."],
+  ["Elige qué aprender", "Escribe tu tema y lo que te gustaría poder hacer."],
+  ["Encuentra tu ritmo", "Indica tu nivel y cuánto tiempo puedes dedicar."],
+  ["Aprende haciendo", "Consulta, prueba y explica con tus propias palabras."],
+  [
+    "Haz visible tu avance",
+    "Guarda una evidencia y elige tu siguiente sesión.",
+  ],
 ];
 export function ProfessionalLanding({ Icon }) {
   const { user } = useChaka(),
@@ -51,20 +52,20 @@ export function ProfessionalLanding({ Icon }) {
         <section className="pro-hero">
           <div className="pro-hero-copy">
             <span className="pro-tag">
-              <Icon name="spark" size={17} /> EXPLORA HACIENDO
+              <Icon name="spark" size={17} /> APRENDE CON UN PLAN TUYO
             </span>
             <h1>
-              Tu futuro merece
+              Tu curiosidad merece
               <br />
-              una <em>primera prueba.</em>
+              un <em>plan propio.</em>
             </h1>
             <p>
-              Descubre si el diseño conecta contigo. Una semana, un proyecto
-              real y pequeños pasos que caben en tu día.
+              Dinos qué quieres aprender. Chaka organiza tu estudio en temas,
+              actividades y pequeños pasos que caben en tu semana.
             </p>
             <div className="pro-actions">
               <button className="button" onClick={start}>
-                {user ? "Volver a mi espacio" : "Probar mi rumbo, gratis"}
+                {user ? "Volver a mi espacio" : "Crear mi ruta, gratis"}
               </button>
               <a
                 href="#como-funciona"
@@ -85,7 +86,7 @@ export function ProfessionalLanding({ Icon }) {
             <div className="pro-promises">
               <span>
                 <Icon name="clock" />
-                Desde 5 minutos
+                Sesiones desde 15 minutos
               </span>
               <span>
                 <Icon name="offline" />
@@ -103,100 +104,108 @@ export function ProfessionalLanding({ Icon }) {
           >
             <div className="pro-studio-bar">
               <span className="pro-window-mark" />
-              <span>TU PRIMERA EXPERIENCIA</span>
-              <b>Diseño</b>
+              <span>TU PRÓXIMO APRENDIZAJE</span>
+              <b>Tu ruta</b>
             </div>
             <div className="pro-studio-body">
               <div className="pro-studio-note">
                 <Icon name="edit" size={18} />
                 <span>
-                  Una idea pequeña.
+                  Una curiosidad tuya.
                   <br />
-                  <strong>Una posibilidad nueva.</strong>
+                  <strong>Un siguiente paso claro.</strong>
                 </span>
               </div>
-              <div className="pro-design-sample">
-                <span className="pro-sample-overline">UN NEGOCIO CERCANO</span>
-                <svg viewBox="0 0 180 140" fill="none" aria-hidden="true">
-                  <path
-                    d="M55 56h67v34a33.5 33.5 0 0 1-67 0V56Z"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                  />
-                  <path
-                    d="M123 61h10a15 15 0 0 1 0 30h-10M44 127h91M75 36c-16-16 8-15-1-31M99 36c-16-16 8-15-1-31"
-                    stroke="currentColor"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <strong>Café Aurora</strong>
-                <span>UN BUEN MOMENTO, CERCA DE TI</span>
-                <i />
+              <div className="pro-learning-sample">
+                <span>QUIERO APRENDER</span>
+                <strong>React</strong>
+                <p>Mi meta: crear mi primera interfaz.</p>
+                <div>
+                  <span>
+                    <Icon name="book" size={17} /> Comprender componentes
+                  </span>
+                  <span>
+                    <Icon name="edit" size={17} /> Crear una tarjeta propia
+                  </span>
+                  <span>
+                    <Icon name="check" size={17} /> Explicar lo que hice
+                  </span>
+                </div>
+                <small>Una sesión, una evidencia.</small>
               </div>
               <div className="pro-studio-bottom">
                 <div>
-                  <small>TU PROYECTO</small>
-                  <b>Una primera marca</b>
+                  <small>TU PUNTO DE PARTIDA</small>
+                  <b>Una ruta a tu ritmo</b>
                 </div>
-                <span className="pro-color" style={{ background: "var(--brand)" }} />
-                <span className="pro-color" style={{ background: "var(--coral)" }} />
-                <span className="pro-color" style={{ background: "var(--fresh)" }} />
+                <span
+                  className="pro-color"
+                  style={{ background: "var(--brand)" }}
+                />
+                <span
+                  className="pro-color"
+                  style={{ background: "var(--coral)" }}
+                />
+                <span
+                  className="pro-color"
+                  style={{ background: "var(--fresh)" }}
+                />
               </div>
             </div>
             <div className="pro-studio-caption">
               <span>
-                <Icon name="check" size={17} /> Aprende, crea y comparte
+                <Icon name="check" size={17} /> Aprende, practica y comprueba
               </span>
-              <span>7 conceptos · 1 proyecto</span>
+              <span>Tu meta · Tus tiempos</span>
             </div>
           </div>
         </section>
         <section className="pro-benefit-strip" aria-label="Tu experiencia">
           <div>
-            <strong>7 conceptos</strong>
-            <span>para empezar a explorar</span>
+            <strong>Tú eliges el tema</strong>
+            <span>empieza por tu curiosidad</span>
           </div>
           <div>
             <strong>Tu propio ritmo</strong>
-            <span>5, 15 o 30 minutos al día</span>
+            <span>15, 30 o 60 minutos por sesión</span>
           </div>
           <div>
-            <strong>Una pieza tuya</strong>
-            <span>que puedes guardar y compartir</span>
+            <strong>Un avance visible</strong>
+            <span>sesiones, evidencias y preguntas</span>
           </div>
         </section>
         <section className="pro-experience" id="como-funciona">
           <div className="pro-section-heading">
             <div>
-              <p className="eyebrow">UNA SEMANA PARA DESCUBRIR</p>
+              <p className="eyebrow">DE LA CURIOSIDAD A LA PRÁCTICA</p>
               <h2>
-                Menos dudas.
+                Menos «¿por dónde empiezo?».
                 <br />
-                Más experiencia propia.
+                Más pasos que puedes dar.
               </h2>
             </div>
             <p>
-              No necesitas saber diseñar. Empiezas observando y terminas con
-              algo que creaste tú.
+              Rutas guiadas de programación, inglés, Excel, diseño y álgebra.
+              Para otros temas, una guía general que puedes organizar con tus
+              subtemas.
             </p>
           </div>
           <div className="pro-feature-grid">
             {[
               [
                 "book",
-                "Aprende una cosa a la vez",
-                "Un concepto claro, una actividad y una reflexión. Siempre sabrás cuál es el siguiente paso.",
+                "Temas en un orden claro",
+                "Elige tu punto de partida y un ritmo sostenible. Tu ruta distribuye el trabajo en sesiones concretas.",
               ],
               [
                 "edit",
-                "Convierte ideas en algo visible",
-                "Prueba símbolos, colores y palabras en un taller que te permite descargar tu propuesta.",
+                "Aprende con actividades",
+                "Consulta un recurso, prueba un ejemplo y crea una evidencia con tus propias palabras.",
               ],
               [
-                "mic",
-                "Encuentra cómo contarlo",
-                "Ensaya lo que quieres explorar con una guía respetuosa y escucha tu propia voz.",
+                "spark",
+                "Haz visible lo aprendido",
+                "Marca sesiones realizadas, guarda tus dudas y retoma el siguiente paso cuando puedas.",
               ],
             ].map(([icon, title, body]) => (
               <article key={title}>
@@ -211,37 +220,39 @@ export function ProfessionalLanding({ Icon }) {
         </section>
         <section className="pro-route-section">
           <div>
-            <p className="eyebrow">DE LA CURIOSIDAD A TU PRIMERA PIEZA</p>
-            <h2>Un camino que puedes ver.</h2>
+            <p className="eyebrow">TU META SE VUELVE UN CAMINO</p>
+            <h2>Sabes qué estudiar y cómo practicarlo.</h2>
             <p>
-              La ruta gratuita te acompaña desde la primera observación hasta tu
-              decisión de continuar, profundizar o explorar otra opción.
+              No hace falta resolverlo todo hoy. Define un objetivo pequeño y
+              dedica cada sesión a comprender, hacer y comprobar.
             </p>
             <button className="button secondary" onClick={start}>
-              Explorar mi primera ruta
+              Organizar mi primera ruta
             </button>
           </div>
           <ol className="pro-route-list">
             {routes.map(([title, description], i) => (
               <li key={title}>
-                <span aria-label={"Día " + (i + 1)}>{i + 1}</span>
+                <span aria-label={"Paso " + (i + 1)}>{i + 1}</span>
                 <div>
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-                <Icon name={i === 6 ? "award" : "check"} size={19} />
+                <Icon name={i === 3 ? "award" : "check"} size={19} />
               </li>
             ))}
           </ol>
         </section>
         <section className="pro-invitation">
           <div>
-            <p className="eyebrow">NO TIENES QUE DECIDIRLO TODO HOY</p>
-            <h2>Empieza con una primera prueba.</h2>
-            <p>Lo que descubras te ayudará a elegir tu siguiente paso.</p>
+            <p className="eyebrow">
+              ESO QUE QUIERES APRENDER PUEDE EMPEZAR HOY
+            </p>
+            <h2>Tu próxima sesión ya puede tener un plan.</h2>
+            <p>Elige una curiosidad. Dale un espacio en tu semana.</p>
           </div>
           <button className="button" onClick={start}>
-            Empezar mi primera prueba
+            Crear mi ruta de estudio
           </button>
         </section>
       </main>
@@ -278,10 +289,10 @@ export function WorkspaceOverview({ state, Icon }) {
           reviewed ? reviewed + " con devolución" : "Un lugar para tus ideas",
         ],
         [
-          "mic",
-          "Conversaciones practicadas",
-          String(state.practiceCount),
-          "Tu voz también se entrena",
+          "spark",
+          "Sesiones de estudio",
+          String(studyProgress(state)),
+          `${(state.learningPlans || []).length} rutas guardadas`,
         ],
       ].map(([icon, label, value, detail]) => (
         <div key={label}>

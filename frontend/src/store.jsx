@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { initialState, applyAction, guidedReply } from "./domain";
+import { initialState, applyAction } from "./domain";
 import { api, resetCsrf } from "./api";
 const Context = createContext();
 let databasePromise;
@@ -385,11 +385,14 @@ export function Store({ children }) {
     sync();
     return ref.current.state;
   }
-  async function logout() {
+  async function logout({ discardDemo = false } = {}) {
     const x = ref.current;
     if (!navigator.onLine)
       throw new Error("Conéctate para cerrar también la sesión del servidor.");
-    if ((await queued(x.user.id)).length)
+    if (
+      (await queued(x.user.id)).length &&
+      !(discardDemo && config.demo && authExpired)
+    )
       throw new Error("Sincroniza tus cambios antes de cerrar sesión.");
     x.deleting = true;
     try {
@@ -453,11 +456,6 @@ export function Store({ children }) {
       await api("/submissions/" + sub.id + "/file", { binary: true }),
     );
   }
-  async function practice(text, posture, aiConsent = false) {
-    if (!navigator.onLine || ref.current.blocked)
-      return { ...guidedReply(text, posture), offline: true };
-    return api("/practice", { body: { text, posture, aiConsent } });
-  }
   async function discardAction(id) {
     const x = ref.current;
     const remote = await api("/state");
@@ -486,7 +484,6 @@ export function Store({ children }) {
         logout,
         deleteAccount,
         fileUrl,
-        practice,
         discardAction,
         queue: ref.current.queue,
       }}

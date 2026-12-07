@@ -1,4 +1,5 @@
 import catalog from "../../shared/catalog.json" with { type: "json" };
+import { applyStudyAction } from "./study.js";
 export { catalog };
 export const initialState = (name = "") => ({
   profile: { name, shift: "rotativo" },
@@ -9,6 +10,8 @@ export const initialState = (name = "") => ({
   notes: {},
   submissions: [],
   practiceCount: 0,
+  learningPlans: [],
+  activeLearningPlan: null,
   decision: null,
   subscription: null,
   checkins: [],
@@ -66,6 +69,11 @@ export function applyAction(s, a) {
       break;
     case "practice":
       n.practiceCount++;
+      break;
+    case "studyCreate":
+    case "studySession":
+    case "studySelect":
+      applyStudyAction(n, a.type, p);
       break;
     case "submission":
       if (!n.submissions.some((x) => x.id === p.id))
