@@ -42,6 +42,7 @@ test("El calendario cubre cada sesión y sus minutos para todos los ritmos", () 
               minutes,
               daysPerWeek,
               weeks,
+              ...(track.id === "general" ? {customTopics:["Fundamentos", "Proyecto propio"]} : {}),
             });
             const sessions = studySessions(plan);
             assert.equal(sessions.length, weeks * daysPerWeek);
@@ -51,7 +52,7 @@ test("El calendario cubre cada sesión y sus minutos para todos los ritmos", () 
             );
             assert.equal(
               new Set(sessions.map((s) => s.title)).size,
-              level === "beginner" ? 6 : level === "basics" ? 5 : 4,
+              sessions.length,
             );
             for (const session of sessions) {
               assert.equal(
@@ -79,9 +80,27 @@ test("La temática cambia las actividades y los subtemas propios se conservan", 
   assert.equal(custom.trackId, "general");
   assert.deepEqual(custom.customTopics, ["Legumbres", "Cereales", "Salsas"]);
   assert.deepEqual(
-    [...new Set(studySessions(custom).map((s) => s.title))],
+    [...new Set(studySessions(custom).map((s) => s.unitTitle))],
     custom.customTopics,
   );
+});
+test("POO y SQL tienen temarios propios y las sesiones no duplican ejercicios", () => {
+  for (const topic of ["POO", "POO en Java", "Programación orientada a objetos", "OOP con Python"])
+    assert.equal(selectStudyTrack(topic).id, "oop");
+  assert.equal(selectStudyTrack("SQL con Java").id, "sql");
+  const plan = input({topic:"POO"});
+  const sessions = studySessions(plan);
+  assert.match(sessions[0].title, /Clases y objetos/);
+  assert.ok(sessions.some((s) => /Polimorfismo/.test(s.title)));
+  assert.ok(sessions.every((s) => !s.title.includes("Define tus fundamentos")));
+  const extended=studySessions(input({topic:"POO",weeks:8,daysPerWeek:7}));
+  assert.equal(new Set(extended.map((s)=>s.title)).size,extended.length);
+  assert.notEqual(extended[0].steps[2].text,extended[1].steps[2].text);
+  assert.throws(()=>input({topic:"Historia de mi distrito"}),/dos y seis subtemas/);
+  const legacy={...plan,trackId:"general",completed:[],notes:{}};
+  assert.match(studySessions(legacy)[0].title,/Clases y objetos/);
+  legacy.completed=[0];
+  assert.match(studySessions(legacy)[0].title,/Define tus fundamentos/);
 });
 test("El avance offline es inmutable, idempotente y pertenece a una ruta concreta", () => {
   const original = initialState("Andrea");

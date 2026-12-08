@@ -84,6 +84,8 @@ public class LearningPlans {
         throw ApiException.bad("Cada subtema debe tener de uno a 70 caracteres.");
       topics.add(value.asText().strip());
     }
+    if (track.equals("general") && topics.size() < 2)
+      throw ApiException.bad("Añade entre dos y seis subtemas para concretar tu ruta.");
     ObjectNode plan =
         json.createObjectNode()
             .put("id", id)

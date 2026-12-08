@@ -17,12 +17,25 @@ const has = (text, alias) =>
   (" " + text + " ").includes(" " + normalize(alias) + " ");
 export function selectStudyTrack(topic) {
   const text = normalize(topic);
+  const specific = studyTracks.find(
+    (t) => t.specific && t.aliases.some((a) => has(text, a)),
+  );
+  if (specific) return specific;
   if (has(text, "react") && has(text, "java"))
     return studyTracks.find((t) => t.id === "fullstack");
   return (
     studyTracks.find((t) => t.aliases.some((a) => has(text, a))) ||
     studyTracks.find((t) => t.id === "general")
   );
+}
+
+export function resolveStudyTrack(plan) {
+  const saved = studyTracks.find((t) => t.id === plan.trackId);
+  // Upgrade untouched fallback plans without reassigning any completed work.
+  if (saved?.id === "general" && !plan.customTopics?.length &&
+      !plan.completed?.length && !Object.values(plan.notes || {}).some(Boolean))
+    return selectStudyTrack(plan.topic);
+  return saved || studyTracks.find((t) => t.id === "general");
 }
 
 export function normalizeStudyPlan(input) {
@@ -62,6 +75,10 @@ export function normalizeStudyPlan(input) {
   const trackId = input.trackId || selectStudyTrack(topic).id;
   if (!studyTracks.some((t) => t.id === trackId))
     throw new Error("Elige una ruta disponible.");
+  if (trackId === "general" && customTopics.length < 2)
+    throw new Error(
+      "Todavía no tenemos un temario específico para ese tema. Añade entre dos y seis subtemas para crear una ruta con contenido concreto.",
+    );
   return {
     id: input.id,
     topic,
@@ -129,9 +146,7 @@ export function studyProgress(state) {
   );
 }
 export function studySessions(plan) {
-  const track =
-    studyTracks.find((t) => t.id === plan.trackId) ||
-    studyTracks.find((t) => t.id === "general");
+  const track = resolveStudyTrack(plan);
   let units = track.units.slice(
     plan.level === "practiced" ? 2 : plan.level === "basics" ? 1 : 0,
   );
@@ -144,25 +159,40 @@ export function studySessions(plan) {
     }));
   const total = plan.weeks * plan.daysPerWeek;
   return Array.from({ length: total }, (_, index) => {
-    const unitIndex = Math.floor((index * units.length) / total),
-      start = Math.ceil((unitIndex * total) / units.length);
-    const mode =
-      index === total - 1
-        ? "Comparte lo aprendido"
-        : index === start
-          ? "Comprende y prueba"
-          : "Practica y recuerda";
+    const unitIndex = units.length > total
+      ? Math.round(index * (units.length - 1) / (total - 1))
+      : Math.floor((index * units.length) / total),
+      start = units.length > total ? index : Math.ceil((unitIndex * total) / units.length);
+    const repeat = index - start;
+    const phases = ["Conceptos y ejemplo", "Práctica aplicada", "Caso nuevo", "Detecta y corrige", "Repaso sin apuntes", "Integra lo aprendido", "Evalúa tu solución"];
+    const mode = phases[repeat % phases.length] +
+      (repeat >= phases.length ? ` ${Math.floor(repeat / phases.length) + 1}` : "");
+    const unit = units[unitIndex];
+    const activity = repeat === 0 ? unit.activity : repeat % phases.length === 1
+      ? unit.practice || `Resuelve un caso nuevo de «${unit.title}» con datos diferentes: ${unit.activity} Explica qué adaptaste.`
+      : repeat % phases.length === 2
+        ? `Crea tu propio ejemplo de «${unit.title}» relacionado con ${plan.goal || plan.topic}. Anticipa el resultado y compruébalo.`
+        : repeat % phases.length === 3
+          ? `Busca un error o una limitación en tu ejemplo de «${unit.title}». Explica la causa, corrígelo y prueba de nuevo.`
+          : repeat % phases.length === 4
+            ? `Sin consultar apuntes, explica «${unit.title}» y reconstruye tu solución. Contrasta después con el recurso y corrige una diferencia.`
+            : repeat % phases.length === 5
+              ? `Integra «${unit.title}» con un tema anterior en una parte de tu objetivo: ${plan.goal || plan.topic}. Guarda el resultado.`
+              : `Evalúa tu trabajo de «${unit.title}» con dos casos diferentes. ${unit.check}`;
     const split = { 15: [2, 4, 7, 2], 30: [4, 8, 14, 4], 60: [8, 16, 28, 8] }[
       plan.minutes
     ];
     return {
       ...units[unitIndex],
+      unitTitle: unit.title,
+      title: `${track.id === "general" && !plan.customTopics?.length ? plan.topic + ": " : ""}${unit.title} · ${mode}`,
+      activity,
       index,
       week: Math.floor(index / plan.daysPerWeek) + 1,
       slot: (index % plan.daysPerWeek) + 1,
       mode,
       resource:
-        track.resources[
+        track.resources.find((r) => has(normalize(plan.topic), "python") && r.url.includes("python.org")) || track.resources[
           plan.trackId === "react" &&
           unitIndex === 0 &&
           plan.level === "beginner"
@@ -184,7 +214,7 @@ export function studySessions(plan) {
           minutes: split[2],
           text:
             (index !== start ? "Inténtalo sin copiar el ejemplo. " : "") +
-            units[unitIndex].activity +
+            activity +
             (plan.level === "practiced" ? " " + track.extension : ""),
         },
         {

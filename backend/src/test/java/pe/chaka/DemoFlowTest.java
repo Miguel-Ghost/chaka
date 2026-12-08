@@ -189,6 +189,17 @@ class DemoFlowTest {
   }
 
   @Test
+  void learningAcceptsSpecificCatalogAndRequiresConcreteFallbackTopics() throws Exception {
+    Client owner = new Client().enter();
+    assertEquals(200, study(owner, "studyCreate", studyInput(UUID.randomUUID().toString()).put("topic", "POO").put("trackId", "oop")).status);
+    assertEquals(200, study(owner, "studyCreate", studyInput(UUID.randomUUID().toString()).put("topic", "SQL").put("trackId", "sql")).status);
+    var custom = studyInput(UUID.randomUUID().toString()).put("topic", "Mi tema").put("trackId", "general");
+    assertEquals(400, study(owner, "studyCreate", custom).status);
+    custom.putArray("customTopics").add("Fundamentos").add("Proyecto propio");
+    assertEquals(200, study(owner, "studyCreate", custom).status);
+  }
+
+  @Test
   void learningRoutesPersistAndKeepAccountsIsolated() throws Exception {
     Client owner = new Client().enter(), other = new Client().enter();
     String id = UUID.randomUUID().toString();

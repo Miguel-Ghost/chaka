@@ -531,6 +531,283 @@
       ]
     },
     {
+      "id": "oop",
+      "name": "Programación orientada a objetos",
+      "aliases": [
+        "poo",
+        "oop",
+        "programacion orientada a objetos",
+        "orientacion a objetos",
+        "object oriented programming",
+        "clases y objetos",
+        "encapsulamiento",
+        "encapsulacion",
+        "polimorfismo"
+      ],
+      "specific": true,
+      "prerequisite": "Conviene conocer variables, condiciones y funciones. Practica con un editor en el lenguaje que estés aprendiendo; los ejemplos pueden adaptarse a Java o Python.",
+      "extension": "Añade un caso límite, comprueba el resultado y explica una decisión de tu solución.",
+      "resources": [
+        {
+          "title": "Dev.java · Programación orientada a objetos",
+          "url": "https://dev.java/learn/oop/",
+          "language": "Inglés"
+        },
+        {
+          "title": "Python · Clases y objetos",
+          "url": "https://docs.python.org/es/3/tutorial/classes.html",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Clases y objetos",
+          "learn": "Distingue una clase, una instancia, su estado y su comportamiento.",
+          "activity": "Dibuja la clase Libro con título y autor. Crea dos objetos y comprueba que son independientes.",
+          "practice": "Modela Producto y crea tres instancias con precios distintos. Modifica una sola.",
+          "check": "Explica la diferencia entre clase y objeto y muestra dos instancias independientes."
+        },
+        {
+          "title": "Atributos y métodos",
+          "learn": "Relaciona los datos de un objeto con las operaciones que los modifican.",
+          "activity": "Añade a Libro el atributo prestado y métodos prestar y devolver.",
+          "practice": "Crea un Contador con incrementar y reiniciar; prueba dos contadores separados.",
+          "check": "Puedes mostrar el estado antes y después de llamar a un método."
+        },
+        {
+          "title": "Constructores e inicialización",
+          "learn": "Define qué información necesita un objeto para nacer en un estado válido.",
+          "activity": "Escribe un constructor de Producto que reciba nombre y precio y rechace un precio negativo.",
+          "practice": "Crea dos productos válidos y prueba un nombre vacío. Explica qué debe pasar.",
+          "check": "Toda instancia válida conserva los datos recibidos y rechaza una entrada inválida."
+        },
+        {
+          "title": "Encapsulación y validación",
+          "learn": "Protege el estado interno y controla los cambios mediante operaciones públicas.",
+          "activity": "Diseña CuentaPuntos con saldo privado y métodos sumar y canjear; impide un saldo negativo.",
+          "practice": "Prueba canjear más puntos de los disponibles y confirma que el estado se conserva.",
+          "check": "El saldo solo cambia por operaciones válidas y explicas por qué se protege."
+        },
+        {
+          "title": "Composición de objetos",
+          "learn": "Representa relaciones tiene-un sin herencia innecesaria.",
+          "activity": "Crea Carrito que contenga productos y calcule su total.",
+          "practice": "Añade una clase Dirección a Pedido y explica qué objeto contiene a cuál.",
+          "check": "Puedes cambiar los productos del carrito sin modificar la clase Producto."
+        },
+        {
+          "title": "Herencia y relaciones es-un",
+          "learn": "Reutiliza comportamiento solo cuando la relación entre tipos lo justifica.",
+          "activity": "Modela Vehículo y Bicicleta; identifica los atributos comunes y un comportamiento específico.",
+          "practice": "Compara herencia y composición para un Coche con Motor y justifica tu elección.",
+          "check": "Distingues una relación es-un de una relación tiene-un con un ejemplo."
+        },
+        {
+          "title": "Polimorfismo",
+          "learn": "Usa una misma operación con implementaciones diferentes.",
+          "activity": "Crea Círculo y Rectángulo con un método área. Recorre una lista y llama a área sin preguntar el tipo.",
+          "practice": "Añade Triángulo y comprueba que el recorrido de la lista no necesita modificarse.",
+          "check": "Puedes añadir una figura nueva manteniendo el mismo código que la utiliza."
+        },
+        {
+          "title": "Interfaces y contratos",
+          "learn": "Define qué operaciones debe ofrecer un tipo sin imponer una implementación.",
+          "activity": "Define Notificador con enviar y crea NotificadorConsola y NotificadorArchivo de práctica.",
+          "practice": "Prueba un servicio que reciba un Notificador y cambia la implementación sin cambiar el servicio.",
+          "check": "Explicas el contrato y separas la dependencia de su implementación."
+        },
+        {
+          "title": "Abstracción y clases abstractas",
+          "learn": "Identifica comportamiento compartido y operaciones que cada tipo debe completar.",
+          "activity": "Diseña una clase abstracta Figura con nombre y área; implementa dos figuras.",
+          "practice": "Compara tu clase abstracta con una interfaz y escribe cuándo usarías cada opción.",
+          "check": "No intentas instanciar una clase abstracta y justificas qué comportamiento compartes."
+        },
+        {
+          "title": "Responsabilidades y principio SOLID",
+          "learn": "Separa responsabilidades y estudia el principio de responsabilidad única.",
+          "activity": "Divide una clase que calcula notas y genera informes en dos clases con una responsabilidad cada una.",
+          "practice": "Añade una salida de informe diferente y observa qué clase debe cambiar.",
+          "check": "Puedes explicar la responsabilidad de cada clase y una razón para modificarla."
+        },
+        {
+          "title": "Pruebas de objetos",
+          "learn": "Comprueba estado inicial, cambios válidos y errores con resultados esperados.",
+          "activity": "Prueba CuentaPuntos al crearla, sumar, canjear y rechazar un canje inválido.",
+          "practice": "Repite la prueba con saldo cero y verifica que un rechazo no modifica el objeto.",
+          "check": "Tus pruebas comparan resultados esperados y verifican que los objetos no comparten estado accidentalmente."
+        },
+        {
+          "title": "Proyecto POO: biblioteca",
+          "learn": "Integra clases, composición, encapsulación y pruebas en un programa pequeño.",
+          "activity": "Construye una biblioteca con libros, usuarios y préstamos. Demuestra prestar, devolver y rechazar un préstamo inválido.",
+          "practice": "Añade búsqueda de libros sin mezclarla con la presentación del menú. Documenta tres pruebas.",
+          "check": "Demuestras los flujos, explicas dos relaciones entre objetos y presentas pruebas reproducibles."
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL y bases de datos",
+      "aliases": [
+        "sql",
+        "postgresql",
+        "mysql",
+        "sqlite",
+        "base de datos",
+        "bases de datos",
+        "consultas sql"
+      ],
+      "specific": true,
+      "prerequisite": "Usa una base local de práctica y datos ficticios. No ejecutes ejercicios de modificación en una base con información real.",
+      "extension": "Añade un caso límite, comprueba el resultado y explica una decisión de tu solución.",
+      "resources": [
+        {
+          "title": "PostgreSQL · Tutorial de SQL",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html",
+          "language": "Inglés"
+        }
+      ],
+      "units": [
+        {
+          "title": "Tablas, filas y claves",
+          "learn": "Comprende tablas, registros, claves primarias y relaciones.",
+          "activity": "Diseña en papel las tablas Estudiante y Curso con claves primarias.",
+          "practice": "Añade Inscripción para relacionar estudiantes y cursos.",
+          "check": "Identificas una clave primaria y explicas por qué no debe repetirse."
+        },
+        {
+          "title": "SELECT y proyección",
+          "learn": "Consulta columnas específicas de una tabla.",
+          "activity": "Con datos ficticios de libros, consulta título y autor usando SELECT.",
+          "practice": "Consulta solo los identificadores y cambia el orden de las columnas.",
+          "check": "Explicas qué columnas y cuántas filas esperas obtener."
+        },
+        {
+          "title": "Filtros y ordenamiento",
+          "learn": "Combina WHERE, AND, OR y ORDER BY.",
+          "activity": "Consulta productos ficticios de una categoría, con precio menor que un límite y ordenados por precio.",
+          "practice": "Cambia el límite y prueba un filtro que no encuentre filas.",
+          "check": "Anticipas qué filas cumplen cada condición y compruebas el orden."
+        },
+        {
+          "title": "Agregaciones y GROUP BY",
+          "learn": "Resume grupos con COUNT, SUM y AVG.",
+          "activity": "Calcula cuántas inscripciones hay por curso y muestra su identificador.",
+          "practice": "Calcula el precio medio por categoría y usa HAVING para filtrar grupos.",
+          "check": "Distingues filtrar filas con WHERE de filtrar grupos con HAVING."
+        },
+        {
+          "title": "JOIN entre tablas",
+          "learn": "Relaciona registros por sus claves y distingue INNER JOIN de LEFT JOIN.",
+          "activity": "Muestra el nombre de cada estudiante y el título de sus cursos con JOIN.",
+          "practice": "Incluye estudiantes sin inscripción usando LEFT JOIN y explica los NULL.",
+          "check": "Puedes explicar qué filas conserva cada tipo de unión."
+        },
+        {
+          "title": "Inserciones y actualizaciones",
+          "learn": "Cambia datos de práctica con INSERT y UPDATE delimitados.",
+          "activity": "En una base desechable, inserta un libro y actualiza únicamente ese registro por su clave.",
+          "practice": "Comprueba con SELECT qué filas coinciden antes y después de actualizar.",
+          "check": "Verificas la condición de la actualización y el resultado en datos ficticios."
+        },
+        {
+          "title": "Restricciones y transacciones",
+          "learn": "Mantén integridad con claves foráneas y operaciones atómicas.",
+          "activity": "Crea una clave foránea y prueba una inscripción que referencia un curso inexistente.",
+          "practice": "En una base de prueba, agrupa dos cambios y revierte la transacción.",
+          "check": "Explicas qué restricción falló y qué cambios se deshicieron."
+        },
+        {
+          "title": "Proyecto SQL: consultas de biblioteca",
+          "learn": "Integra diseño y consultas verificables.",
+          "activity": "Crea un esquema de biblioteca con datos ficticios y cinco consultas: filtro, orden, agrupación y dos uniones.",
+          "practice": "Documenta el resultado esperado de cada consulta y un caso sin coincidencias.",
+          "check": "Una persona puede reproducir tus consultas y comparar sus resultados."
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "name": "Algoritmos y estructuras de datos",
+      "aliases": [
+        "algoritmos",
+        "estructuras de datos",
+        "algoritmia",
+        "listas enlazadas",
+        "complejidad algoritmica",
+        "programacion basica"
+      ],
+      "specific": true,
+      "prerequisite": "Puedes practicar con Python o pseudocódigo. Conviene conocer variables, funciones y bucles.",
+      "extension": "Añade un caso límite, comprueba el resultado y explica una decisión de tu solución.",
+      "resources": [
+        {
+          "title": "Python · Estructuras de datos",
+          "url": "https://docs.python.org/es/3/tutorial/datastructures.html",
+          "language": "Español"
+        }
+      ],
+      "units": [
+        {
+          "title": "Entradas, salidas y pasos",
+          "learn": "Describe un problema con entradas, salidas y una secuencia finita.",
+          "activity": "Escribe un algoritmo para encontrar la mayor de tres notas ficticias.",
+          "practice": "Haz una tabla de seguimiento con valores iguales y distintos.",
+          "check": "Anticipas la salida y explicas cada paso sin depender del lenguaje."
+        },
+        {
+          "title": "Condiciones y bucles",
+          "learn": "Controla decisiones y repeticiones con una condición de salida.",
+          "activity": "Recorre cinco valores y cuenta cuántos superan un umbral.",
+          "practice": "Prueba una lista vacía y una lista en la que ningún valor supera el umbral.",
+          "check": "Tu bucle termina y produce el conteo esperado en los tres casos."
+        },
+        {
+          "title": "Arrays y listas",
+          "learn": "Accede, modifica y recorre elementos de una colección.",
+          "activity": "Calcula la suma y el promedio de una lista de tiempos de estudio ficticios.",
+          "practice": "Añade un elemento y compara el resultado con el cálculo manual.",
+          "check": "Tratas explícitamente el caso de una lista vacía."
+        },
+        {
+          "title": "Búsqueda lineal y binaria",
+          "learn": "Compara una búsqueda secuencial con una búsqueda sobre datos ordenados.",
+          "activity": "Busca un identificador recorriendo una lista y cuenta las comparaciones.",
+          "practice": "Ordena una lista y simula la búsqueda binaria reduciendo el intervalo.",
+          "check": "Explicas por qué la búsqueda binaria requiere orden y pruebas un elemento ausente."
+        },
+        {
+          "title": "Pilas y colas",
+          "learn": "Distingue último en entrar y primero en entrar.",
+          "activity": "Simula deshacer acciones con una pila de tres operaciones.",
+          "practice": "Simula una cola de atención y compara el orden de salida.",
+          "check": "Distingues el comportamiento de pila y cola con las mismas entradas."
+        },
+        {
+          "title": "Mapas y conjuntos",
+          "learn": "Elige estructuras para asociar claves y eliminar duplicados.",
+          "activity": "Cuenta palabras de un texto breve usando un mapa.",
+          "practice": "Usa un conjunto para obtener palabras únicas y compara los resultados.",
+          "check": "Explicas qué conserva un mapa y qué conserva un conjunto."
+        },
+        {
+          "title": "Ordenamiento y complejidad",
+          "learn": "Cuenta operaciones y compara cómo crecen con el tamaño de entrada.",
+          "activity": "Ordena cinco números con inserción y registra comparaciones y movimientos.",
+          "practice": "Repite con datos ya ordenados y en orden inverso.",
+          "check": "Comparas los pasos observados sin confundirlos con una medición universal de tiempo."
+        },
+        {
+          "title": "Proyecto: organiza tus tareas",
+          "learn": "Integra colecciones, búsqueda y casos de prueba.",
+          "activity": "Construye un gestor de tareas con añadir, buscar y listar pendientes.",
+          "practice": "Prueba identificadores ausentes, duplicados y una lista vacía.",
+          "check": "Demuestras los flujos y justificas la estructura elegida."
+        }
+      ]
+    },
+    {
       "id": "general",
       "name": "Mi propio tema",
       "aliases": [],

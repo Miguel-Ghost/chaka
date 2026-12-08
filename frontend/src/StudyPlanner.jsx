@@ -4,6 +4,7 @@ import {
   activeStudyPlan,
   normalizeStudyPlan,
   selectStudyTrack,
+  resolveStudyTrack,
   studyLevels,
   studyPlanText,
   studySessions,
@@ -135,7 +136,7 @@ export function StudyPlanner({ Icon }) {
               />
             </label>
             <div className="study-examples" aria-label="Temas de ejemplo">
-              {["React", "Java", "Excel", "Inglés", "Diseño gráfico"].map(
+              {["POO", "SQL", "React", "Java", "Excel", "Inglés"].map(
                 (name) => (
                   <button
                     type="button"
@@ -221,10 +222,10 @@ export function StudyPlanner({ Icon }) {
                 </label>
               </div>
             </fieldset>
-            <details className="study-custom">
+            <details className="study-custom" open={track.id === "general" && draft.topic.trim().length >= 3 ? true : undefined}>
               <summary>Quiero incluir mis propios subtemas</summary>
               <label htmlFor="study-subtopics">
-                Hasta seis subtemas, separados por comas
+                {track.id === "general" ? "Entre dos y seis subtemas, separados por comas" : "Hasta seis subtemas, separados por comas"}
                 <textarea
                   id="study-subtopics"
                   value={draft.customTopics}
@@ -271,7 +272,7 @@ export function StudyPlanner({ Icon }) {
             </h2>
             <p>
               {track.id === "general"
-                ? "Escribe cualquier tema. Recibirás una guía general para organizarlo; puedes añadir los subtemas que quieres trabajar."
+                ? "Aún no tenemos un temario específico para este tema. Añade entre dos y seis subtemas para organizar ejercicios alrededor de lo que realmente necesitas aprender."
                 : `Tu punto de partida será una ruta de ${track.name}, con ejercicios de Chaka y recursos para consultar.`}
             </p>
             <div className="study-preview-stats">
@@ -292,10 +293,10 @@ export function StudyPlanner({ Icon }) {
               <div className="study-preview-topics">
                 <h3>
                   {track.id === "general"
-                    ? "Cómo estudiarás tu tema"
+                    ? "Añade tus subtemas para concretar la ruta"
                     : "Algunos temas de tu ruta"}
                 </h3>
-                {track.units
+                {(track.id === "general" ? [] : track.units)
                   .slice(
                     draft.level === "practiced"
                       ? 2
@@ -465,11 +466,9 @@ export function StudyPlanner({ Icon }) {
               <section className="panel study-sources">
                 <h3>Para acompañar tu estudio</h3>
                 <p>
-                  {studyTracks.find((t) => t.id === plan.trackId)?.prerequisite}
+                  {resolveStudyTrack(plan).prerequisite}
                 </p>
-                {studyTracks
-                  .find((t) => t.id === plan.trackId)
-                  ?.resources.map((r) => (
+                {resolveStudyTrack(plan).resources.map((r) => (
                     <a
                       key={r.url}
                       href={r.url}
@@ -564,7 +563,7 @@ function StudySession({ plan, session, Icon, detail, onNext, onStay }) {
         <Icon name="book" size={21} />
         <span>
           <strong>
-            {plan.trackId === "general"
+            {resolveStudyTrack(plan).id === "general"
               ? "Consultar estrategias de estudio"
               : "Abrir recurso de apoyo"}
           </strong>

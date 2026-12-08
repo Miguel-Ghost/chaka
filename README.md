@@ -36,7 +36,7 @@ El administrador entra normalmente, abre **Equipo** y asigna el rol Revisor a cu
 - Reto gratuito de siete días; planes de 5, 15 o 30 minutos según energía, pausa, reflexiones, progreso e insignia de participación.
 - Taller con nombre, frase, símbolo, cuatro paletas, guardado y exportación real PNG/SVG. Kit PDF descargable.
 - Entregas privadas PNG, JPEG o PDF de hasta 1 MB; máximo quince por cuenta. Revisión humana con fortaleza y mejora.
-- **Mi ruta**: tema libre, objetivo, nivel y horario; sesiones con actividades, recursos y comprobaciones. Hasta cinco rutas por cuenta, notas, sesiones realizadas, descarga y trabajo sin conexión. Temarios de React, Java, Python, desarrollo web, Excel, inglés, diseño, álgebra y React + Java; guía general con subtemas propios para otros temas.
+- **Mi ruta**: tema libre, objetivo, nivel y horario; sesiones con actividades, recursos y comprobaciones. Hasta cinco rutas por cuenta, notas, sesiones realizadas, descarga y trabajo sin conexión. Temarios de POO, SQL, algoritmos, React, Java, Python, desarrollo web, Excel, inglés, diseño, álgebra y React + Java; para temas no cubiertos se solicitan de dos a seis subtemas propios. Las sesiones alternan explicación, práctica aplicada, casos nuevos y revisión sin repetir el mismo ejercicio.
 - IndexedDB con cola por cuenta, coordinación entre pestañas, sincronización idempotente y detección de cambio de sesión. Sesiones y avance persisten en la base del servidor.
 - Laboratorio con tres proyectos y 21 actividades: marca, publicación y portafolio. Un pase confirmado habilita el contenido; el administrador puede consultarlo para revisarlo.
 - Integraciones opcionales de Mercado Pago y OpenAI, panel de usuarios y roles, auditoría, límites de solicitudes y copias de seguridad.
